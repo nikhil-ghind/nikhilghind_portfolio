@@ -1,10 +1,11 @@
-# meikopoulos.com
 
-A personal website inspired by the design of [Brittany Chiang's website](https://brittanychiang.com). All design credits go to Brittany Chiang. 🌟
+# Portfolio Template
+
+A personal portfolio website template inspired by the design of [Brittany Chiang's website](https://brittanychiang.com). All design credits go to Brittany Chiang. 🌟
 
 ## Implementation 🛠️
 
-This website was recreated from scratch by closely studying the design elements of Brittany Chiang's site. It's a homage to their exceptional design skills, and every effort has been made to credit their work appropriately.
+This website was recreated from scratch by closely studying the design elements of Brittany Chiang's site. It is intended as a template for personal portfolios and can be customized for your own use.
 
 ## Technical Stack 🧰
 
@@ -16,26 +17,24 @@ This website was recreated from scratch by closely studying the design elements 
 
 ## Design Credits 🎨
 
-The design of this site is based on the 5th iteration of Brittany Chiang's portfolio. I have recreated the design for my training and personal use while ensuring to give full credit to Brittany for their original and inspiring work.
+The design of this site is based on the 5th iteration of Brittany Chiang's portfolio. Please credit Brittany for their original and inspiring work if you use this template.
 
 ### Disclaimer ⚠️
 
-This site is not intended as a direct clone of Brittany Chiang's website but rather as a personal interpretation and implementation of their design. The coding and development were done by me, independently, by eyeballing their design.
+This site is not intended as a direct clone of Brittany Chiang's website but rather as a template inspired by their design. The coding and development were done independently.
 
 ### Acknowledgement 👏
 
-> Based on Brittany Chiang's website (they're awesome). Coded in Visual Studio Code. Built with Next.js, Tailwind CSS, and Shadcn/ui, deployed with Vercel.
+> Based on Brittany Chiang's website (design inspiration). Coded in Visual Studio Code. Built with Next.js, Tailwind CSS, and Shadcn/ui, deployed with Vercel.
 
-## 🚨 Forking this repo (please read, it's important!) 🚨
+## 🚨 Using this template 🚨
 
-I encourage others to learn from and be inspired by the design of this website. However, if you choose to use elements of my code and Brittany's design, **give proper credit to both me and Brittany Chiang** by linking back to both our works. 
-
-Remember, it's essential to respect other people's work! Thanks.
+You are encouraged to learn from and be inspired by the design of this website. If you choose to use elements of this code and Brittany's design, **give proper credit to Brittany Chiang** by linking back to their work.
 
 ### TL;DR 📝
 - The design of this website is inspired by and credited to Brittany Chiang.
-- The site was independently coded and developed by me by re-creating Brittany's original design.
-- **You can fork this repo but make sure you attribute by linking back to [brittanychiang.com](https://brittanychiang.com) and [meikopoulos.com](https://meikopoulos.com).**
+- The site is a template for personal portfolios.
+- **If you use this template, please attribute by linking back to [brittanychiang.com](https://brittanychiang.com).**
 
 ## Getting Started 🚀
 
@@ -77,4 +76,4 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Check out the [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.

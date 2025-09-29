@@ -3,27 +3,31 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/theme-provider";
 import { Analytics } from "@vercel/analytics/react";
+import Head from "next/head";
 
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://meikopoulos.com"),
+  metadataBase: new URL("https://your-portfolio.com"),
   alternates: {
-    canonical: "https://meikopoulos.com",
+    canonical: "https://your-portfolio.com",
   },
-  title: "Alexander Meikopoulos - Product Designer in AI, Web3, and Finance",
+  title: "Nikhil Ghind - Portfolio",
   description:
-    "Alexander Meikopoulos is a Product designer, developer & founder.",
+    "Nikhil Ghind is a software engineer & developer.",
   keywords:
-    "Alexander Meikopoulos, Product Designer, AI, Web3, Finance, User Experience, UI/UX Design, Design Systems, Front-end Development, Decentralized Finance, DeFi, Swoop Exchange, Vela Exchange, Stealth AI Startup, Technology, Innovation, Human-Centered Design",
+    "Portfolio, Software Engineer, Developer, Java, Spring Boot, Backend Development, Web, Technology, Software Architecture, Microservices",
+  icons: {
+    icon: '/favicon.svg',
+  },
   openGraph: {
     locale: "en_US",
-    siteName: "Alexander Meikopoulos",
+    siteName: "Nikhil Ghind Portfolio",
     type: "website",
-    title: "Alexander Meikopoulos",
+    title: "Nikhil Ghind Portfolio",
     description:
-      "Alexander Meikopoulos is a Product designer, developer & founder.",
-    url: "https://meikopoulos.com",
+      "Nikhil Ghind is a software engineer & developer.",
+    url: "https://your-portfolio.com",
     images: [
       {
         url: "./og-large-meik-2.jpg",
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alexander Meikopoulos",
+    title: "Nikhil Ghind Portfolio",
   },
 };
 

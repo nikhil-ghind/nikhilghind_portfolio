@@ -1,7 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Github, Linkedin } from "lucide-react";
+import { Github, Linkedin, FileDown } from "lucide-react";
 import { ModeToggle } from "./ui/toggle-mode";
 import useActiveSection from "@/hooks/useActiveSection";
 
@@ -47,22 +47,20 @@ export default function Nav() {
       <div className="flex flex-col gap-4 lg:pr-24 mt-6 lg:mt-0">
         <div className="w-full flex lg:items-center lg:justify-start">
           <Avatar className="w-24 lg:w-36 h-auto border-2 border-primary bg-secondary">
-            <AvatarImage src="./avatar.png" />
+            <AvatarImage src="./nghind_image.jpg" />
             <AvatarFallback className="w-24 h-24 lg:w-36 lg:h-36 rounded-full border-1 border-primary">
-              AM
+              NG
             </AvatarFallback>
           </Avatar>
         </div>
         <h1 className="text-[42px] font-bold lg:text-start">
-          Hi, i&#39;m Alexander 👋
+          Hi, I&#39;m Nikhil Ghind 👋
         </h1>
         <h2 className="text-xl lg:text-start">
-          Product designer, developer, founder.
+          MS in Software Engineering @ SJSU · Software Engineer 
         </h2>
         <p className="text-lg lg:text-start text-muted-foreground">
-          I help innovative startups in AI, Web3, and Finance craft exceptional
-          user experiences, translating complex technologies into intuitive
-          interfaces that resonate with humans.
+          Seeking a Summer 2026 software engineering internship as an SJSU MS student, leveraging senior-level experience in enterprise apps, distributed systems, and AI integration.
         </p>
       </div>
       <nav className="lg:flex hidden">
@@ -83,25 +81,35 @@ export default function Nav() {
         </ul>
       </nav>
       <ul className="flex flex-row gap-6 mt-6 lg:mt-0">
-        <Button variant="outline" size="icon">
-          <a
-            href="https://github.com/0xAlexander"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Github className="h-[1.2rem] w-[1.2rem]" />
-          </a>
-        </Button>
-        <Button variant="outline" size="icon">
-          <a
-            href="https://linkedin.com/in/0xAlexander"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Linkedin className="h-[1.2rem] w-[1.2rem]" />
-          </a>
-        </Button>
-        <ModeToggle />
+        <a
+          href="https://github.com/nikhil-ghind"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group"
+        >
+          <Button variant="outline" className="group-hover:w-auto group-hover:px-4 transition-all duration-200 overflow-hidden">
+            <Github className="h-[1.2rem] w-[1.2rem] flex-shrink-0" />
+            <span className="max-w-0 group-hover:max-w-xs group-hover:ml-2 transition-all duration-200 overflow-hidden whitespace-nowrap">
+              GitHub
+            </span>
+          </Button>
+        </a>
+        <a
+          href="https://linkedin.com/in/nikhil-ghind"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group"
+        >
+          <Button variant="outline" className="group-hover:w-auto group-hover:px-4 transition-all duration-200 overflow-hidden">
+            <Linkedin className="h-[1.2rem] w-[1.2rem] flex-shrink-0" />
+            <span className="max-w-0 group-hover:max-w-xs group-hover:ml-2 transition-all duration-200 overflow-hidden whitespace-nowrap">
+              LinkedIn
+            </span>
+          </Button>
+        </a>
+        <div className="group">
+          <ModeToggle />
+        </div>
       </ul>
     </header>
   );

@@ -10,156 +10,148 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { MoveRight } from "lucide-react";
 
-const jobPositions = [
-  {
-    timeline: "Aug 2024 — Present",
-    currentPosition: "Founding Designer & Head of Product Design",
-    place: "Stealth AI Startup",
-    previousPositions: [""],
-    description:
-      "Establishing and leading the design team for a Stealth AI Startup set to bring the New Era of Money. My role involves founding and leading the design team, setting the vision and standards for design excellence, direct branding and actively contributing to hands-on product design for going to market.",
-    skills: [
-      "Brand Identity",
-      "Product Design",
-      "UI/UX Design",
-      "Design Systems",
-      "Design Strategy",
-      "Team Leadership",
-    ],
-  },
-  {
-    timeline: "Mar 2024 — Present",
-    currentPosition: "Head of Product Design",
-    place: "Vela Exchange",
-    previousPositions: ["Designer and Front-end Developer"],
-    description:
-      "Leading the design team for Vela Exchange, a community-first, decentralized perpetuals trading platform. My role involves setting the vision and standards for design excellence, and actively contributing to hands-on product design.",
-    skills: [
-      "Product Design",
-      "UI/UX Design",
-      "Design Systems",
-      "Design Strategy",
-      "Team Leadership",
-    ],
-  },
-  {
-    timeline: "Feb 2022 — Presents",
-    currentPosition: "Co-founder, Designer & Developer",
-    place: "Swoop Exchange",
-    previousPositions: [""],
-    description:
-      "Co-founded, designed, and developed a Next-Gen Decentralized Exchange from MVP to launch, scaling from zero to over $10M in trading volume. Swoop Exchange is powered by a novel Meta-Aggregation Engine that leverages sophisticated routing algorithms and APIs to automatically route trades from the most profitable liquidity sources, vastly improving swap efficiency and user experience.",
-    skills: [
-      "Typescript",
-      "JavaScript",
-      "CSS",
-      "Tailwind CSS",
-      "MUI",
-      "HTML",
-      "Figma",
-      "UI/UX Design",
-      "Blockchain tech",
-      "Project Management",
-      "Planning",
-      "Leadership",
-      "Testing & QA",
-    ],
-  },
-  {
-    timeline: "Aug 2016 — Mar 2024",
-    currentPosition: "Head of QA",
-    place: "Lykomitros Steel",
-    previousPositions: [
-      "Quality Assurance Engineer",
-      "QA/QC Administrative Support",
-    ],
-    description:
-      "Lead the QA department, focusing on renewable energy components in steel manufacturing. Maintained industry and client standards, ensuring product integrity for renewable energy.",
-    skills: [
-      "ISO Compliance",
-      "Quality Assurance",
-      "Engineering Management",
-      "ISO 9001",
-      "ISO 45001",
-      "ISO 14001",
-      "Requirement Assessment",
-      "Auditing",
-    ],
-  },
-  {
-    timeline: "Nov 2013 - May 2014",
-    currentPosition: "Digital Systems Admin - Internship",
-    place: "OTE Group (HTO)",
-    previousPositions: [""],
-    description:
-      "Gained valuable experience in digital systems administration, focusing on the management of contractors and capital.",
-    skills: [
-      "SQL",
-      "Administration",
-      "Problem-Solving",
-      "Computer Systems",
-      "System documentation",
-      "Networking",
-      "Cloud Computing",
-      "Automation",
-      "Scripting",
-    ],
-  },
-];
+const experienceData = {
+  company: "Interactive Brokers",
+  roles: [
+    {
+      title: "Software Engineer",
+      timeline: "July 2020 — June 2025",
+      projects: [
+        {
+          name: "FHSA Account Integration",
+          description: "Built a standalone Spring Boot application to automate FHSA fund allocation, eliminating manual processing, saving 60+ hours/week, reducing errors by 90%, and delivering $75K+ in annual cost savings.\n" +
+            "Implemented a scalable FHSA microservice using the Adapter pattern, accelerating integration of new tax-advantaged accounts and ensuring regulatory compliance.\n" +
+            "Engineered customer-facing Angular UIs for creating FHSA transfers, replacing operator ticket workflows and eliminating manual handling—cutting transaction time by 90% and reducing manual effort.",
+          skills: [
+            "Java 17",
+            "Spring Boot",
+            "Angular",
+            "Microservices",
+            "Design Patterns",
+            "Backend Development",
+            "Regulatory Compliance"
+          ]
+        },
+        {
+          name: "Open Banking Integration",
+          description: "Integrated Plaid's SDK into IBKR's AngularJS app (Payment Initiation, Auth, Identity), implementing secure token exchange and resolving embedded-browser quirks for a smooth Open Banking flow.\n" +
+            "Built a Spring Boot–based deposit-processing service for Open Banking across GBP, EUR, PLN, DKK, NOK, and SEK, supporting 500K+ users and enabling HSBC's brokerage partnership with IBKR.\n" +
+            "Integrated the services with the company's observability stack (Elasticsearch + Kibana), standardizing structured logs and adding Python-driven dashboards and alerts to improve time-to-detect and reduce MTTR.",
+          skills: [
+            "Open Banking",
+            "Plaid SDK",
+            "AngularJS",
+            "Python",
+            "Elasticsearch",
+            "Kibana",
+            "API Integration",
+            "Backend Development",
+            "Software Architecture"
+          ]
+        },
+        {
+          name: "Deposit Matching",
+          description: "Designed and maintained a Spring-based project composed of small Spring packages, applying Abstract Factory, Factory Method, and Singleton patterns to isolate integrations and configuration; wrote JUnit tests and added a dedicated \"regression\" Spring profile for consistent regression testing.\n" +
+            "The project was responsible for processing all deposits across 23 currencies (≈$500M+ daily volume); upgraded the codebase from Java 8 to Java 17, improving performance, security, and maintainability and reducing incorrect or incomplete allocations by 30%.",
+          skills: [
+            "Java 17",
+            "Spring Boot",
+            "Design Patterns",
+            "JUnit",
+            "Microservices",
+            "Performance Optimization"
+          ]
+        },
+        {
+          name: "Apache Lucene Caching Service",
+          description: "Built a refreshing cache with Apache Lucene and Spring Boot that caches about 100,000 deposit requests every 10 minutes, cutting downtime by 90% and increasing throughput. Reworked query structure and cache policy to reduce match latency from 2.8 seconds to 1.4 seconds and trim about 4 hours off service startup.",
+          skills: [
+            "Java 17",
+            "Spring Boot",
+            "Apache Lucene",
+            "Caching",
+            "Performance Optimization"
+          ]
+        },
+        {
+          name: "Operator UI Enhancement",
+          description: "Enhanced a Spring MVC + AngularJS UI used by 25 global operators, adding multilingual, multi-currency, and account-type support; streamlined workflows.",
+          skills: [
+            "Spring MVC",
+            "AngularJS",
+            "Multi-currency Support",
+            "Frontend Development",
+            "Software Engineering"
+          ]
+        },
+        {
+          name: "AI Ops PoC (MCP Chat Orchestrator)",
+          description: "Built a PoC MCP-based chat assistant using the client's Anthropic Claude model, integrating tools that expose internal allocation, cancellation, search, and linking endpoints so operators can complete tasks with simple prompts instead of complex screens.",
+          skills: [
+            "AI Integration",
+            "Anthropic Claude",
+            "Workflow Automation",
+            "MCP",
+            "Software Engineering",
+            "API Development"
+          ]
+        }
+      ]
+    }
+  ]
+};
 
-export default function ExpCard() {
+export default function ExpCards() {
   return (
     <section id="experience" className="scroll-mt-16 lg:mt-16">
-      <div className="sticky top-0 z-20 -mx-6 mb-4 w-screen bg-background/0 px-6 py-5 backdrop-blur md:-mx-12 md:px-12 lg:sr-only lg:relative lg:top-auto lg:mx-auto lg:w-full lg:px-0 lg:py-0 lg:opacity-0">
-        <h2 className="text-sm font-bold uppercase tracking-widest lg:sr-only">
+      <div className="mb-4 lg:px-6">
+        <h2 className="text-2xl font-bold tracking-tight">
           Experience
         </h2>
       </div>
-      <>
-        {jobPositions.map((job, index) => (
-          <Card
-            key={index}
-            className="lg:p-6 mb-4 flex flex-col lg:flex-row w-full min-h-fit gap-0 lg:gap-5 border-transparent hover:border dark:lg:hover:border-t-blue-900 dark:lg:hover:bg-slate-800/50 lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:hover:drop-shadow-lg lg:hover:bg-slate-100/50 lg:hover:border-t-blue-200"
-          >
-            <CardHeader className="h-full w-full p-0">
-              <CardTitle className="text-base text-slate-400 whitespace-nowrap">
-                {job.timeline}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="flex flex-col p-0">
-              <p className="text-foreground font-bold">
-                {job.currentPosition} • {job.place}
-              </p>
-              {job.previousPositions.map((position, index) => (
-                <p key={index} className="text-slate-400 text-sm font-bold">
-                  {position}
-                </p>
-              ))}
-              <CardDescription className="py-3 text-muted-foreground">
-                {job.description}
-              </CardDescription>
-              <CardFooter className="p-0 flex flex-wrap gap-2">
-                {job.skills.map((skill, index) => (
-                  <Badge key={index}>{skill}</Badge>
-                ))}
-              </CardFooter>
-            </CardContent>
-          </Card>
-        ))}
-      </>
-      <div className="lg:px-12 mt-12">
-        <a
-          href="mailto:alexander@meikopoulos.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center font-medium leading-tight text-foreground group"
-        >
-          <span className="border-b border-transparent pb-px transition hover:border-primary motion-reduce:transition-none">
-            Reach out for Full Resume
-          </span>
-          <MoveRight className="ml-1 inline-block h-5 w-5 shrink-0 -translate-y-px transition-transform group-hover:translate-x-2 group-focus-visible:translate-x-2 motion-reduce:transition-none" />
-        </a>
+      
+      <div className="mb-6 lg:px-6">
+        <h3 className="text-xl font-semibold tracking-tight text-primary">
+          {experienceData.company}
+        </h3>
       </div>
+
+      {experienceData.roles.map((role, roleIndex) => (
+        <div key={roleIndex} className="mb-8">
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-2 lg:px-6">
+            <div className="text-lg font-medium">{role.title}</div>
+            <div className="flex items-center gap-1 text-muted-foreground">
+              <MoveRight className="h-4 w-4" />
+              <span className="text-sm">{role.timeline}</span>
+            </div>
+          </div>
+
+          {role.projects.map((project, projectIndex) => (
+            <div key={projectIndex}>
+              <Card className="group lg:p-3 mb-3 flex flex-col w-full min-h-fit gap-0 border-transparent hover:border dark:lg:hover:border-t-blue-900 dark:lg:hover:bg-slate-800/50 lg:hover:shadow-[inset_0_1px_0_0_rgba(148,163,184,0.1)] lg:hover:drop-shadow-lg lg:hover:bg-slate-100/50 lg:hover:border-t-blue-200">
+                 <CardContent className="flex flex-col p-3 w-full">
+                   <p className="text-primary font-bold">
+                     {project.name}
+                   </p>
+                   <div className="py-2 text-muted-foreground">
+                     {project.description.split('\n').filter(point => point.trim() !== '').map((point, i) => (
+                       <div key={i} className="flex items-start mb-1.5">
+                         <span className="text-primary mr-2 mt-0.5">→</span>
+                         <span>{point}</span>
+                       </div>
+                     ))}
+                   </div>
+                   <CardFooter className="p-0 flex flex-wrap gap-2">
+                     {project.skills.map((skill, index) => (
+                       <Badge key={index}>{skill}</Badge>
+                     ))}
+                   </CardFooter>
+                 </CardContent>
+               </Card>
+            </div>
+          ))}
+        </div>
+      ))}
     </section>
   );
 }
