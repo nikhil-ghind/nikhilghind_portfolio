@@ -2,13 +2,9 @@
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
-  CardHeader,
-  CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { MoveRight } from "lucide-react";
 
 const experienceData = {
   company: "Interactive Brokers",
@@ -121,7 +117,6 @@ export default function ExpCards() {
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-2 lg:px-6">
             <div className="text-lg font-medium">{role.title}</div>
             <div className="flex items-center gap-1 text-muted-foreground">
-              <MoveRight className="h-4 w-4" />
               <span className="text-sm">{role.timeline}</span>
             </div>
           </div>

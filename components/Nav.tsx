@@ -1,6 +1,7 @@
 "use client";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Github, Linkedin, FileDown } from "lucide-react";
 import { ModeToggle } from "./ui/toggle-mode";
 import useActiveSection from "@/hooks/useActiveSection";
@@ -13,6 +14,8 @@ type NavItem = {
 export default function Nav() {
   const activeSection = useActiveSection([
     "about",
+    "education",
+    "skills",
     "experience",
     "projects",
     "contact",
@@ -20,6 +23,8 @@ export default function Nav() {
 
   const navItems: NavItem[] = [
     { name: "About", href: "#about" },
+    { name: "Education", href: "#education" },
+    { name: "Skills", href: "#skills" },
     { name: "Experience", href: "#experience" },
     { name: "Projects", href: "#projects" },
     { name: "Contact", href: "#contact" },
@@ -43,15 +48,20 @@ export default function Nav() {
   };
 
   return (
-    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-24 flex flex-col lg:gap-4">
+    <header className="lg:sticky lg:top-0 lg:flex lg:max-h-screen lg:w-1/2 lg:flex-col lg:justify-between lg:py-12 flex flex-col lg:gap-4">
       <div className="flex flex-col gap-4 lg:pr-24 mt-6 lg:mt-0">
         <div className="w-full flex lg:items-center lg:justify-start">
-          <Avatar className="w-24 lg:w-36 h-auto border-2 border-primary bg-secondary">
-            <AvatarImage src="./nghind_image.jpg" />
-            <AvatarFallback className="w-24 h-24 lg:w-36 lg:h-36 rounded-full border-1 border-primary">
-              NG
-            </AvatarFallback>
-          </Avatar>
+          <div className="relative">
+            <Avatar className="w-24 lg:w-36 h-auto border-2 border-primary bg-secondary">
+              <AvatarImage src="./nghind_image.jpg" />
+              <AvatarFallback className="w-24 h-24 lg:w-36 lg:h-36 rounded-full border-1 border-primary">
+                NG
+              </AvatarFallback>
+            </Avatar>
+            <Badge className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-green-500/90 text-white hover:bg-green-500 text-xs">
+              Open to Internship
+            </Badge>
+          </div>
         </div>
         <h1 className="text-[42px] font-bold lg:text-start">
           Hi, I&#39;m Nikhil Ghind 👋
