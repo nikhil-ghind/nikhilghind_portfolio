@@ -85,6 +85,21 @@ const jobProjects = [
     link: "https://github.com/nikhil-ghind/go-screen-sharing",
   },
   {
+    imagePath: "/crypto-prediction.png",
+    title: "Crypto Price Prediction",
+    description:
+      "Ensemble ML system for cryptocurrency price prediction using 6 base models (Random Forest, XGBoost, etc.) with 31+ technical indicators. Features purged K-fold validation and backtesting framework.",
+    skills: [
+      "Python",
+      "Machine Learning",
+      "XGBoost",
+      "Random Forest",
+      "Data Science",
+      "Trading",
+    ],
+    link: "https://github.com/nikhil-ghind/252-group-presentation",
+  },
+  {
     imagePath: "/ml-project1.png",
     title: "Customer Churn Prediction",
     description:
