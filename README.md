@@ -6,20 +6,32 @@ A rebuild of the portfolio on a new visual system, adapted from
 
 The reference site is a hand-rolled TypeScript static-site generator. This repo
 keeps **Next.js 14 + Tailwind** and ports the *design system* rather than the
-build pipeline — the token set in `app/globals.css` is a direct port of
-`design-system/tokens-web.css` from that repo.
+build pipeline — the token set in `app/globals.css` is a direct port of the
+live site's stylesheet.
 
 ## The theme in one paragraph
 
-Warm cream "paper" ground (`#F6F1E7`), near-black ink, and a single terracotta
-accent (`#D9663F`) used strictly as punctuation — never as a gradient, glow, or
-fill. Three typefaces do the work: **Inter** for UI and headings, **JetBrains
-Mono** for eyebrows / metrics / terminal surfaces, **Source Serif 4** for
-long-form essay copy. The signature motifs are the `// LABEL` mono eyebrow, a
-hard-numbers proof strip, and named story beats instead of prose blocks.
+Monochrome and near-black: background `#030303`, panels `#0A0A0A`, text
+`#EDEDED`, dim `#8A8A8A`. There is **no chromatic accent** — "accent" is pure
+white in dark mode and near-black in light. The only colour in the entire
+system is the blue reserved for *investing*-phase chips, marking live work
+rather than settled fact. Emphasis is brightness, not hue.
 
-Single light mode by design — the source token set has no dark variant, so the
-old `next-themes` toggle was removed.
+The look is an engineering drawing: an 80px grid fading at the edges, hairline
+`structural-border` frames with corner crosshairs, mono `tech-label` callouts
+pinned onto border lines, inset-highlit `metric-card` tiles, and a soft glow
+that tracks the cursor. Three typefaces: **Inter** (UI/headings), **JetBrains
+Mono** (labels, metrics, terminal), **Source Serif 4** (essay copy).
+
+**Dark is the default**, defined on `:root`. Light is opt-in via `html.light`
+— the same mechanism the source site uses — toggled in the nav and persisted to
+`localStorage`, with an inline script in `app/layout.tsx` applying it before
+first paint so there's no flash.
+
+> Note on provenance: the repo's `design-system/tokens-web.css` is a *stale
+> light "warm paper" exploration* that the deployed site no longer uses. These
+> tokens were read from the live site's inline stylesheet instead, which is the
+> only authoritative source.
 
 ## Filling in content
 
@@ -55,16 +67,23 @@ components/
     primitives.tsx   Container, Section, Eyebrow, Heading, Lead, ButtonLink, Chip, MetaBlock
     nav.tsx  hero.tsx  proof.tsx  notes.tsx  work.tsx  method.tsx
     about.tsx  contact.tsx  footer.tsx
-  ui/                shadcn primitives (kept; bridged to the warm palette)
+    backdrop.tsx     fixed grid + cursor-tracking glow layers
+    theme-toggle.tsx dark default, html.light opt-in
 content/
   profile.ts  work.ts
 hooks/
   use-active-section.ts   IntersectionObserver for nav active state
 ```
 
-Tailwind exposes the tokens as utilities — `bg-surface-paper`, `text-ink-70`,
-`tracking-code`, `py-section`, `shadow-artifact`, `max-w-narrow`. Note the
-surface group is named `surface`, not `bg` (so it reads `bg-surface-alt`).
+Tailwind exposes the tokens as `rgb(var(--c-x) / <alpha-value>)` colours, so
+opacity modifiers work normally: `bg-base`, `bg-panel`, `text-fg`, `text-dim`,
+`text-accent`, `border-line/10`. Hairlines are almost always `border-line/10`
+— the raw `line` channel is pure white, so it *must* carry an alpha.
+
+Signature classes live in `globals.css` rather than the config, because they
+are multi-property: `.bg-grid`, `.mouse-glow`, `.structural-border`,
+`.crosshair` (+ `.ch-tl/tr/bl/br`), `.tech-label`, `.eyebrow`, `.metric-card`,
+`.status-hint`, `.phase-chip-invest`, `.reveal`.
 
 ## Develop
 

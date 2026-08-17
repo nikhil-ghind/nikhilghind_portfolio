@@ -1,61 +1,51 @@
 import { profile } from "@/content/profile";
 import { cn } from "@/lib/utils";
-import { Container, Eyebrow, Heading, Lead, Section } from "./primitives";
+import { Chip, Container, Eyebrow, Heading, Lead, Section } from "./primitives";
 
-const stateStyles = {
-  earned: { dot: "bg-ink", label: "text-ink-60" },
-  investing: { dot: "bg-accent", label: "text-accent" },
-  next: { dot: "bg-transparent border border-ink-subtle", label: "text-ink-50" },
-} as const;
-
-/** Skill timeline: what's earned, what's in progress, what's next. */
+/**
+ * Skill timeline: earned / investing / next.
+ * "Investing" is the one place the source site allows colour — a blue chip —
+ * because it marks live, in-progress work rather than settled fact.
+ */
 export function Method() {
   const { method } = profile;
   if (!method.phases.length) return null;
 
   return (
-    <Section id="method" surface="alt">
+    <Section id="method">
       <Container>
         <Eyebrow>{method.eyebrow}</Eyebrow>
         <Heading html={method.heading} className="mb-5" />
-        <Lead className="mb-16 text-ink-70">{method.lead}</Lead>
+        <Lead className="mb-16">{method.lead}</Lead>
 
         <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
-          {method.phases.map((p) => {
-            const s = stateStyles[p.state];
-            return (
-              <li key={p.phase} className="border-t border-line pt-6">
-                <div className="mb-4 flex items-center gap-2.5">
-                  <span
-                    aria-hidden
-                    className={cn("h-2 w-2 shrink-0 rounded-pill", s.dot)}
-                  />
-                  <span
-                    className={cn(
-                      "font-mono text-nano uppercase tracking-code",
-                      s.label
-                    )}
+          {method.phases.map((p) => (
+            <li key={p.phase} className="border-t border-line/10 pt-6">
+              <div className="mb-5 flex items-center gap-3">
+                <span
+                  aria-hidden
+                  className={cn(
+                    "h-1.5 w-1.5 shrink-0 rounded-pill",
+                    p.state === "earned" && "bg-accent",
+                    p.state === "investing" && "bg-[#3b82f6]",
+                    p.state === "next" && "border border-dim bg-transparent"
+                  )}
+                />
+                <span className="eyebrow">{p.phase}</span>
+                <span className="eyebrow ml-auto">{p.window}</span>
+              </div>
+              <ul className="flex flex-wrap gap-1.5">
+                {p.items.map((item) => (
+                  <Chip
+                    key={item}
+                    variant={p.state === "investing" ? "invest" : "default"}
                   >
-                    {p.phase}
-                  </span>
-                  <span className="ml-auto font-mono text-nano tracking-code text-ink-40">
-                    {p.window}
-                  </span>
-                </div>
-                <ul className="flex flex-col gap-2">
-                  {p.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-2.5 text-small text-ink-70"
-                    >
-                      <span className="mt-[0.6em] h-px w-2.5 shrink-0 bg-ink-subtle" aria-hidden />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            );
-          })}
+                    {item}
+                  </Chip>
+                ))}
+              </ul>
+            </li>
+          ))}
         </ol>
       </Container>
     </Section>
