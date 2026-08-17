@@ -1,6 +1,6 @@
 /**
  * ---------------------------------------------------------------------------
- * PROJECT CATALOGUE — curated from github.com/nikhil-ghind (77 public repos).
+ * PROJECT CATALOGUE — curated from github.com/nikhil-ghind.
  *
  * Grouped by domain. Descriptions are condensed from each repo's own
  * description; every entry links to its source. Coursework, forks, and empty

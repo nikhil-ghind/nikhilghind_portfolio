@@ -87,6 +87,18 @@ const config: Config = {
         theme: "400ms",
       },
 
+      keyframes: {
+        spin: {
+          from: { transform: "rotate(0deg)" },
+          to: { transform: "rotate(360deg)" },
+        },
+      },
+
+      animation: {
+        /** Hero technical diagram — matches the source site's 24s loop. */
+        "spin-slow": "spin 24s linear infinite",
+      },
+
       zIndex: {
         nav: "50",
         toast: "60",

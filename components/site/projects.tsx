@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { allProjects, githubUrl, projectGroups } from "@/content/projects";
+import { githubUrl, projectGroups } from "@/content/projects";
 import type { Project } from "@/content/projects";
 import { ButtonLink, Container, Eyebrow, Section } from "./primitives";
 
@@ -18,7 +18,7 @@ export function Projects() {
           Open source
         </h2>
         <p className="mb-14 max-w-[58ch] text-lead text-dim">
-          {allProjects.length} selected repositories from{" "}
+          Selected repositories from{" "}
           <a
             href={githubUrl}
             target="_blank"
@@ -51,7 +51,7 @@ export function Projects() {
 
         <div className="mt-16 flex flex-wrap gap-3">
           <ButtonLink href={githubUrl} variant="ghost">
-            All 77 repositories on GitHub
+            All repositories on GitHub
           </ButtonLink>
         </div>
       </Container>

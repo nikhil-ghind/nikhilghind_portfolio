@@ -289,4 +289,9 @@
   .crosshair {
     transition: none;
   }
+  /* the hero diagram's slow rotation and the availability pulse */
+  .animate-spin-slow,
+  .animate-pulse {
+    animation: none;
+  }
 }

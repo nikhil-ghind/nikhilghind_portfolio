@@ -141,7 +141,7 @@ export const profile = {
   /* -------------------------------------------------------------- experience */
   experience: {
     eyebrow: "DAT // EXPERIENCE",
-    heading: "Five years shipping production infrastructure",
+    heading: "Five years shipping to production",
     roles: [
       {
         company: "NVIDIA",

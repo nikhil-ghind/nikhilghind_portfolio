@@ -10,7 +10,7 @@ export function Notes() {
   if (!notes.items.length) return null;
 
   return (
-    <Section id="notes" surface="panel">
+    <Section id="notes">
       <Container>
         <Eyebrow>{notes.eyebrow}</Eyebrow>
         <Heading html={notes.heading} className="mb-14" />

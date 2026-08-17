@@ -12,8 +12,12 @@ import { Footer } from "@/components/site/footer";
 
 /**
  * Section order follows the argument:
- * claim → credibility → numbers → judgment → track record → flagship work →
- * open source → toolkit → who → how to reach.
+ * claim → credibility → numbers → track record → flagship work → open source →
+ * toolkit → judgment → who → how to reach.
+ *
+ * Notes ("How I approach systems work") sits late on purpose: it reads as
+ * earned commentary after the evidence, rather than a claim made before it.
+ *
  * All copy lives in content/{profile,work,projects}.ts.
  */
 export default function Home() {
@@ -24,11 +28,11 @@ export default function Home() {
         <Hero />
         <TrustRow />
         <Proof />
-        <Notes />
         <Experience />
         <Work />
         <Projects />
         <Skills />
+        <Notes />
         <About />
         <Contact />
       </main>
