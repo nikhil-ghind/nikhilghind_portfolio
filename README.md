@@ -1,79 +1,84 @@
+# nikhilghind portfolio — v2
 
-# Portfolio Template
+A rebuild of the portfolio on a new visual system, adapted from
+[danilorojas.design](https://www.danilorojas.design/)
+(source: [`mdanilorojas/dr-cv`](https://github.com/mdanilorojas/dr-cv)).
 
-A personal portfolio website template inspired by the design of [Brittany Chiang's website](https://brittanychiang.com). All design credits go to Brittany Chiang. 🌟
+The reference site is a hand-rolled TypeScript static-site generator. This repo
+keeps **Next.js 14 + Tailwind** and ports the *design system* rather than the
+build pipeline — the token set in `app/globals.css` is a direct port of
+`design-system/tokens-web.css` from that repo.
 
-## Implementation 🛠️
+## The theme in one paragraph
 
-This website was recreated from scratch by closely studying the design elements of Brittany Chiang's site. It is intended as a template for personal portfolios and can be customized for your own use.
+Warm cream "paper" ground (`#F6F1E7`), near-black ink, and a single terracotta
+accent (`#D9663F`) used strictly as punctuation — never as a gradient, glow, or
+fill. Three typefaces do the work: **Inter** for UI and headings, **JetBrains
+Mono** for eyebrows / metrics / terminal surfaces, **Source Serif 4** for
+long-form essay copy. The signature motifs are the `// LABEL` mono eyebrow, a
+hard-numbers proof strip, and named story beats instead of prose blocks.
 
-## Technical Stack 🧰
+Single light mode by design — the source token set has no dark variant, so the
+old `next-themes` toggle was removed.
 
-- **Languages and Libraries**: Built with Next.js (a React framework) and TypeScript.
-- **Styling**: Tailwind CSS.
-- **Components**: Shadcn/ui.
-- **IDE**: Coded in Visual Studio Code.
-- **Deployment**: Hosted and deployed with Vercel.
+## Filling in content
 
-## Design Credits 🎨
+**All copy lives in two files. The components never hardcode text.**
 
-The design of this site is based on the 5th iteration of Brittany Chiang's portfolio. Please credit Brittany for their original and inspiring work if you use this template.
+| File | Holds |
+| --- | --- |
+| `content/profile.ts` | Identity, hero, trust row, proof metrics, notes, method timeline, about, contact, footer |
+| `content/work.ts` | Case studies — one entry renders both the homepage row and `/work/<slug>` |
 
-### Disclaimer ⚠️
+Both are seeded with `TODO —` placeholders describing what belongs in each
+field. Replace the placeholders; nothing else needs touching.
 
-This site is not intended as a direct clone of Brittany Chiang's website but rather as a template inspired by their design. The coding and development were done independently.
+Two conventions worth knowing:
 
-### Acknowledgement 👏
+- **Accent emphasis.** In headline fields, wrap a phrase in `<em>` to render it
+  in terracotta: `title: "Systems that <em>hold under load</em>."` One per
+  heading, maximum.
+- **Empty means hidden.** Any section whose array is empty returns `null`, so
+  you can drop a section by emptying its data rather than editing JSX.
 
-> Based on Brittany Chiang's website (design inspiration). Coded in Visual Studio Code. Built with Next.js, Tailwind CSS, and Shadcn/ui, deployed with Vercel.
+## Layout
 
-## 🚨 Using this template 🚨
+```
+app/
+  globals.css        token layer (ported) + eyebrow/caret component classes
+  layout.tsx         three self-hosted font families, metadata from profile.ts
+  page.tsx           section composition
+  sitemap.ts         generated from content (replaces the old static XML)
+  work/[slug]/       case-study route, SSG via generateStaticParams
+components/
+  site/
+    primitives.tsx   Container, Section, Eyebrow, Heading, Lead, ButtonLink, Chip, MetaBlock
+    nav.tsx  hero.tsx  proof.tsx  notes.tsx  work.tsx  method.tsx
+    about.tsx  contact.tsx  footer.tsx
+  ui/                shadcn primitives (kept; bridged to the warm palette)
+content/
+  profile.ts  work.ts
+hooks/
+  use-active-section.ts   IntersectionObserver for nav active state
+```
 
-You are encouraged to learn from and be inspired by the design of this website. If you choose to use elements of this code and Brittany's design, **give proper credit to Brittany Chiang** by linking back to their work.
+Tailwind exposes the tokens as utilities — `bg-surface-paper`, `text-ink-70`,
+`tracking-code`, `py-section`, `shadow-artifact`, `max-w-narrow`. Note the
+surface group is named `surface`, not `bg` (so it reads `bg-surface-alt`).
 
-### TL;DR 📝
-- The design of this website is inspired by and credited to Brittany Chiang.
-- The site is a template for personal portfolios.
-- **If you use this template, please attribute by linking back to [brittanychiang.com](https://brittanychiang.com).**
-
-## Getting Started 🚀
-
-This is a [Next.js](https://nextjs.org/) project that was initially bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-1. First, install all dependencies:
+## Develop
 
 ```bash
 npm install
+npm run dev      # http://localhost:3000
+npm run build    # typechecks + prerenders every route
 ```
 
-2. Make sure it builds:
+`/resume` rewrites to `public/resume.pdf` (see `next.config.js`).
 
-```bash
-npm run build
-```
+## Still to do
 
-3. Run it locally
-
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying the appropriate components/sections. The page auto-updates as you edit and save.
-
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More 📘
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/)
-
-## Deploy on Vercel 🌐
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out the [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+- Fill in `content/profile.ts` and `content/work.ts` from the résumé
+- Set `profile.siteUrl` to the real domain
+- Drop case-study screenshots into `public/` and set `image:` on each entry
+- Add an OG image (`app/opengraph-image.tsx` or a static file)
