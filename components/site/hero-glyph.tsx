@@ -2,14 +2,17 @@
  * The hero's technical diagram — concentric circles, a rotated square, and
  * axis ticks, rotating on a slow 24s loop.
  *
- * Ported verbatim from the source site: absolutely positioned to the right,
- * vertically centred, 15% opacity, lg-and-up only, and non-interactive so it
- * never intercepts clicks or selection.
+ * Geometry, opacity and timing are ported from the source site. Position is
+ * not: the source pins this to the right, but we place it left by preference.
+ * It therefore sits *behind* the headline — the Container that follows is also
+ * positioned, so it paints on top and the text stays fully legible.
+ *
+ * Non-interactive so it never intercepts clicks or text selection.
  */
 export function HeroGlyph() {
   return (
     <div
-      className="pointer-events-none absolute right-8 top-1/2 hidden -translate-y-1/2 select-none opacity-[0.15] lg:block lg:right-16"
+      className="pointer-events-none absolute left-8 top-1/2 hidden -translate-y-1/2 select-none opacity-[0.15] lg:block lg:left-16"
       aria-hidden
     >
       <svg
