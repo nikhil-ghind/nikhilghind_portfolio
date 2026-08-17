@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { profile } from "@/content/profile";
 import { caseStudies } from "@/content/work";
 
-/** Generated from the content files, so it can't drift like the old static XML. */
+/** Generated from the content files, so it can't drift like a static XML file. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = profile.siteUrl.replace(/\/$/, "");
   return [

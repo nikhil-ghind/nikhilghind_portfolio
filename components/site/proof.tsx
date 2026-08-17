@@ -12,15 +12,20 @@ export function TrustRow() {
         <span className="eyebrow">{trust.label}</span>
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
           {trust.items.map((item, i) => (
-            <li key={item} className="flex items-center gap-5">
+            <li key={item.label} className="flex items-center gap-5">
               {i > 0 && (
                 <span className="text-dim/50" aria-hidden>
                   ·
                 </span>
               )}
-              <span className="font-mono text-nano uppercase tracking-code text-dim">
-                {item}
-              </span>
+              <a
+                href={item.href}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="font-mono text-nano uppercase tracking-code text-dim transition-colors duration-300 hover:text-fg"
+              >
+                {item.label}
+              </a>
             </li>
           ))}
         </ul>

@@ -35,21 +35,24 @@ first paint so there's no flash.
 
 ## Filling in content
 
-**All copy lives in two files. The components never hardcode text.**
+**All copy lives in three files. The components never hardcode text.**
 
 | File | Holds |
 | --- | --- |
-| `content/profile.ts` | Identity, hero, trust row, proof metrics, notes, method timeline, about, contact, footer |
-| `content/work.ts` | Case studies — one entry renders both the homepage row and `/work/<slug>` |
+| `content/profile.ts` | Identity, hero, trust row, proof metrics, notes, experience, skills, about, contact, footer |
+| `content/work.ts` | Flagship case studies — each renders both the homepage row and `/work/<slug>` |
+| `content/projects.ts` | Curated GitHub catalogue, grouped by domain |
 
-Both are seeded with `TODO —` placeholders describing what belongs in each
-field. Replace the placeholders; nothing else needs touching.
+Populated from `Nikhil_Ghind_Resume.pdf` (served at `/resume`) and
+[github.com/nikhil-ghind](https://github.com/nikhil-ghind).
 
 Two conventions worth knowing:
 
-- **Accent emphasis.** In headline fields, wrap a phrase in `<em>` to render it
-  in terracotta: `title: "Systems that <em>hold under load</em>."` One per
-  heading, maximum.
+- **Accent emphasis.** In headline fields, wrap a phrase in `<em>` to lift it to
+  the accent: `title: "Systems that <em>hold under load</em>."` Emphasis is
+  brightness, not hue. One per heading, maximum.
+- **Bold in bullets.** Experience bullets support `**text**`, which becomes
+  `<strong>` — that's how the résumé's metrics stay emphasised.
 - **Empty means hidden.** Any section whose array is empty returns `null`, so
   you can drop a section by emptying its data rather than editing JSX.
 
@@ -57,7 +60,7 @@ Two conventions worth knowing:
 
 ```
 app/
-  globals.css        token layer (ported) + eyebrow/caret component classes
+  globals.css        token layer (ported) + signature component classes
   layout.tsx         three self-hosted font families, metadata from profile.ts
   page.tsx           section composition
   sitemap.ts         generated from content (replaces the old static XML)
@@ -65,12 +68,15 @@ app/
 components/
   site/
     primitives.tsx   Container, Section, Eyebrow, Heading, Lead, ButtonLink, Chip, MetaBlock
-    nav.tsx  hero.tsx  proof.tsx  notes.tsx  work.tsx  method.tsx
+    nav.tsx  hero.tsx  proof.tsx  notes.tsx  work.tsx
+    experience.tsx   role timeline, **bold** metrics from the resume
+    projects.tsx     grouped repo catalogue
+    skills.tsx       toolkit by category
     about.tsx  contact.tsx  footer.tsx
     backdrop.tsx     fixed grid + cursor-tracking glow layers
     theme-toggle.tsx dark default, html.light opt-in
 content/
-  profile.ts  work.ts
+  profile.ts  work.ts  projects.ts
 hooks/
   use-active-section.ts   IntersectionObserver for nav active state
 ```
@@ -93,11 +99,16 @@ npm run dev      # http://localhost:3000
 npm run build    # typechecks + prerenders every route
 ```
 
-`/resume` rewrites to `public/resume.pdf` (see `next.config.js`).
+`/resume` rewrites to `public/nikhil-ghind-resume.pdf` (see `next.config.js`).
 
 ## Still to do
 
-- Fill in `content/profile.ts` and `content/work.ts` from the résumé
-- Set `profile.siteUrl` to the real domain
-- Drop case-study screenshots into `public/` and set `image:` on each entry
-- Add an OG image (`app/opengraph-image.tsx` or a static file)
+- **Rewrite the two entries in `profile.notes`** — they're drafted from the
+  résumé's shape, not quoted from it, and should be in your own voice.
+- Set `profile.siteUrl` to a custom domain if you point one at the site
+  (currently the live Vercel URL).
+- Drop case-study screenshots into `public/` and set `image:` on entries in
+  `content/work.ts` — they currently render a labelled placeholder frame.
+- Add an OG image (`app/opengraph-image.tsx` or a static file).
+- Optional: `mu.ac.in` had no reachable host when links were verified, so the
+  Mumbai entry is unlinked. Add an `href` if it comes back.
