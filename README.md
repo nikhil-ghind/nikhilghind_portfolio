@@ -127,16 +127,47 @@ configured — the rest of the site is unaffected.
 
 | Piece | Where |
 | --- | --- |
+| Memory bank | `content/memory.ts` — **the one file you write by hand** |
 | Knowledge base | `content/knowledge.generated.ts` — generated, do not edit |
 | Generator | `scripts/build-knowledge.mjs` (`npm run build:knowledge`) |
+| Retrieval | `lib/retrieve.ts` — picks the excerpt per question |
 | Rate limiting | `lib/rate-limit.ts` — all limits in one place |
 | Endpoint | `app/api/chat/route.ts` |
 | Widget | `components/site/chat.tsx` |
 
-The knowledge base is built from every non-fork GitHub repository plus the
-site's own content files, so the assistant knows about all the repos, not just
-the curated subset on the page. **Re-run `npm run build:knowledge` after
-pushing new repos**, otherwise the assistant will not know about them.
+The knowledge base merges four sources: every non-fork GitHub repository, the
+site's content files, the résumé PDF read as text, and `content/memory.ts`.
+**Re-run `npm run build:knowledge` after pushing new repos or editing memory**,
+otherwise the assistant will not see the change.
+
+Phone numbers are stripped and the old email address rewritten during the
+build, so the assistant only ever hands out the current one.
+
+### The memory bank
+
+`content/memory.ts` holds answers nothing else can supply — availability,
+relocation, role preferences, why a job ended. Entries whose answer still
+starts with `TODO` are skipped, so an unfinished entry is safe: the assistant
+says it does not know rather than guessing.
+
+Treat it as a script, not a notebook. Every entry is committed to this repo and
+sent to Google whenever a question matches it, and the assistant will repeat it
+to any visitor.
+
+### Retrieval
+
+Rather than shipping the whole ~15k-token knowledge base on every request,
+`lib/retrieve.ts` scores it against the question and sends only what matches —
+typically 400–2,400 tokens. It is BM25-style keyword scoring held in memory, so
+there is no vector store, no second API call and no network hop. The
+hand-written answers are always included and weighted above everything else.
+
+### LinkedIn
+
+LinkedIn cannot be fetched: it returns HTTP 999 to any non-approved client and
+its robots.txt prohibits automated access. To include it, export your own
+profile (Profile → Resources → Save to PDF), save it as `public/linkedin.pdf`,
+and re-run the build — the generator picks it up automatically.
 
 ### Limits
 

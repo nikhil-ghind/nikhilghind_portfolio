@@ -1,4 +1,5 @@
-import { KNOWLEDGE, REPO_COUNT } from "@/content/knowledge.generated";
+import { REPO_COUNT } from "@/content/knowledge.generated";
+import { retrieve } from "@/lib/retrieve";
 import {
   MAX_CHARS,
   MAX_MESSAGES,
@@ -19,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 
-const SYSTEM = `You are the assistant on Nikhil Ghind's portfolio site. You answer questions from recruiters, engineers and collaborators about Nikhil's background, experience and projects.
+const SYSTEM_PREFIX = `You are the assistant on Nikhil Ghind's portfolio site. You answer questions from recruiters, engineers and collaborators about Nikhil's background, experience and projects.
 
 Rules:
 - Answer only from the knowledge base below. It is the complete record.
@@ -29,9 +30,16 @@ Rules:
 - Prefer specifics from the knowledge base over general praise. No marketing language.
 - He has ${REPO_COUNT} public non-fork repositories; the site shows a curated subset.
 - Decline anything unrelated to Nikhil, his work, or hiring him, and steer back.
+- The knowledge below is the excerpt relevant to this question, not everything
+  known. If it looks thin, say what you can and suggest asking more specifically.
+`;
 
-KNOWLEDGE BASE
-${KNOWLEDGE}`;
+/** The excerpt is chosen per question, so the system prompt is built per call. */
+function systemFor(question: string): string {
+  return `${SYSTEM_PREFIX}
+KNOWLEDGE BASE (excerpt selected for this question)
+${retrieve(question)}`;
+}
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -75,6 +83,9 @@ export async function POST(req: Request) {
     return bad(400, "Message was empty.");
   }
 
+  const latest =
+    [...trimmed].reverse().find((m) => m.role === "user")?.parts[0].text ?? "";
+
   try {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
@@ -85,7 +96,7 @@ export async function POST(req: Request) {
           "x-goog-api-key": key,
         },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM }] },
+          systemInstruction: { parts: [{ text: systemFor(latest) }] },
           contents: trimmed,
           generationConfig: {
             temperature: 0.3,
