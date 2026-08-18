@@ -66,10 +66,10 @@ export const profile = {
     kicker: "SYS // BACKEND · DISTRIBUTED SYSTEMS · AI INFRASTRUCTURE",
     title:
       "I build high-throughput backend systems that <em>hold under real load</em>.",
-    sub: "Software engineer with five years shipping event-driven trading and payments infrastructure in Java and C++ — $550M+ in daily deposits, low-latency caching services, and distributed storage tooling across billion-file datasets. Currently an MS Computer Science student at San José State.",
+    sub: "Software engineer with five years shipping event-driven trading and payments infrastructure in Java and C++ — $550M+ in daily deposits, low-latency caching services, and distributed storage tooling across billion-file datasets. Currently completing an MS in Computer Science at San José State.",
     availability: {
       show: true,
-      label: "Incoming SWE Intern · AI & Systems Software · NVIDIA · Fall 2026",
+      label: "Open to SWE roles — backend, distributed systems, AI infra",
     },
     actions: [
       { label: "See the work", href: "#work", variant: "primary" as const },
@@ -115,21 +115,6 @@ export const profile = {
     heading: "Five years shipping to production",
     roles: [
       {
-        company: "NVIDIA",
-        href: "https://www.nvidia.com",
-        location: "Santa Clara, CA",
-        stack: ["AI Infrastructure", "Systems Software"],
-        positions: [
-          {
-            title: "Software Engineer Intern · AI and Systems Software",
-            window: "Fall 2026 — Incoming",
-            bullets: [
-              "Joining the AI and Systems Software organisation in Fall 2026.",
-            ],
-          },
-        ],
-      },
-      {
         company: "NetApp",
         href: "https://www.netapp.com",
         stack: ["C++", "PyTorch", "SQLite", "ONTAP", "Multithreading"],
@@ -142,6 +127,21 @@ export const profile = {
               "Cut metadata scans from **8–10 hours to 45 minutes** across **10B+ files** by rebuilding NetApp's metadata engine as GUFI, a multithreaded C++ indexer with a custom SQL query engine.",
               "Sustained near-linear **multi-core scaling** on billion-file traversals with a **lock-free work-stealing queue**, per-thread database connections, and careful cache-aware memory layout in modern C++.",
               "Accelerated model checkpointing on the **ONTAP** distributed storage platform via **delta checkpointing** in PyTorch, persisting only changed tensor state to cut write time and storage I/O.",
+            ],
+          },
+        ],
+      },
+      {
+        company: "NVIDIA",
+        href: "https://www.nvidia.com",
+        location: "Santa Clara, CA",
+        stack: ["AI Infrastructure", "Systems Software"],
+        positions: [
+          {
+            title: "Software Engineer Intern · AI and Systems Software",
+            window: "Fall 2026 — Incoming",
+            bullets: [
+              "Joining the AI and Systems Software organisation in Fall 2026.",
             ],
           },
         ],
@@ -305,8 +305,8 @@ export const profile = {
   /* ---------------------------------------------------------------- contact */
   contact: {
     eyebrow: "SYS // CONTACT",
-    heading: "Open to backend, distributed systems, and AI infrastructure roles",
-    lead: "Currently interning at NetApp and joining NVIDIA in Fall 2026. Happy to talk about systems work, storage, or anything in the repositories above.",
+    heading: "Open to Software Engineer roles",
+    lead: "Looking for Software Engineer roles in backend, distributed systems, and AI infrastructure. Happy to talk about systems work, storage, or anything in the repositories above.",
     email: "nikhilghind19@gmail.com",
     socials: [
       {
@@ -334,7 +334,7 @@ export const profile = {
       lines: [
         "whoami → nikhil ghind · backend + distributed systems · san jose, ca",
         "uptime → 5 yrs production · $550M+/day cleared · 10B+ files indexed",
-        "next   → nvidia · ai and systems software · fall 2026",
+        "status → open to software engineer roles",
       ],
     },
   },
