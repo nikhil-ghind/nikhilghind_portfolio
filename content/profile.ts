@@ -181,7 +181,7 @@ export const profile = {
         href: "https://www.netapp.com",
         title: "Software Engineer Intern",
         window: "June 2026 — August 2026",
-        state: "current",
+        state: "past",
         summary:
           "Rebuilding metadata tooling for billion-file storage estates in modern C++, and cutting checkpoint cost for PyTorch models on ONTAP.",
         stack: ["C++", "PyTorch", "SQLite", "ONTAP"],
