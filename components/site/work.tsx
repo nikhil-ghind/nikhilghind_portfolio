@@ -27,7 +27,8 @@ export function Work() {
         </h2>
         <p className="mb-16 max-w-[58ch] text-lead text-dim">
           Four projects, each traced from the constraint that shaped it through
-          to what it bought.
+          to what it bought. Every one opens a page with an interactive
+          walkthrough of how it actually works.
         </p>
 
         <ol className="flex flex-col">
@@ -52,9 +53,12 @@ function WorkRow({ item }: { item: WorkItem }) {
           <span className="eyebrow text-fg">{item.domain}</span>
           <span className="h-px w-8 bg-line/20" aria-hidden />
           <span className="eyebrow">{item.meta.window}</span>
-          <span className="eyebrow ml-auto flex items-center gap-2 text-fg opacity-0 transition-opacity duration-300 group-hover/row:opacity-100">
-            Read more
-            <span aria-hidden>&#8594;</span>
+          <span className="ml-auto inline-flex items-center gap-2 border border-line/15 px-2.5 py-1 font-mono text-nano uppercase tracking-code text-dim transition-colors duration-300 group-hover/row:border-line/35 group-hover/row:text-fg">
+            <span
+              className="h-1.5 w-1.5 rounded-pill bg-dg-flight"
+              aria-hidden
+            />
+            Interactive walkthrough
           </span>
         </div>
 
@@ -91,10 +95,22 @@ function WorkRow({ item }: { item: WorkItem }) {
           ))}
         </ol>
 
-        <div className="mt-9 flex flex-wrap items-center gap-1.5">
-          {item.stack.map((s) => (
-            <Chip key={s}>{s}</Chip>
-          ))}
+        <div className="mt-9 flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {item.stack.map((s) => (
+              <Chip key={s}>{s}</Chip>
+            ))}
+          </div>
+
+          <span className="ml-auto inline-flex h-9 items-center gap-2.5 border border-line/20 px-4 font-mono text-nano uppercase tracking-code text-fg transition-colors duration-300 group-hover/row:border-accent group-hover/row:bg-accent group-hover/row:text-base">
+            Open project
+            <span
+              aria-hidden
+              className="transition-transform duration-300 group-hover/row:translate-x-0.5"
+            >
+              &#8594;
+            </span>
+          </span>
         </div>
       </Link>
     </li>

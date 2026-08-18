@@ -45,7 +45,8 @@ const WEAK: Frame[] = [
 export function AgentGraph() {
   const [weak, setWeak] = useState(true);
   const frames = weak ? WEAK : STRONG;
-  const { step, playing, setStep, togglePlay, reset } = useDiagramPlayer(
+  const { step, playing, speed, setSpeed, setStep, togglePlay, reset } =
+    useDiagramPlayer(
     frames.length,
     1250
   );
@@ -68,6 +69,8 @@ export function AgentGraph() {
       onReset={reset}
       playing={playing}
       onTogglePlay={togglePlay}
+      speed={speed}
+      onSpeedChange={setSpeed}
       actions={
         <div className="flex items-center gap-1 border border-line/15 p-0.5">
           {([

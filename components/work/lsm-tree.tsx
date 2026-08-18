@@ -41,7 +41,8 @@ const FRAMES: Frame[] = [
 ];
 
 export function LsmTree() {
-  const { step, playing, setStep, togglePlay, reset } = useDiagramPlayer(
+  const { step, playing, speed, setSpeed, setStep, togglePlay, reset } =
+    useDiagramPlayer(
     FRAMES.length,
     1400
   );
@@ -57,6 +58,8 @@ export function LsmTree() {
       onReset={reset}
       playing={playing}
       onTogglePlay={togglePlay}
+      speed={speed}
+      onSpeedChange={setSpeed}
       legend={[
         { color: "var(--dg-flight)", label: "in memory" },
         { color: "var(--dg-commit)", label: "on disk, immutable" },

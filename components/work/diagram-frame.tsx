@@ -23,6 +23,8 @@ export function DiagramFrame({
   onReset,
   playing,
   onTogglePlay,
+  speed,
+  onSpeedChange,
   children,
   actions,
 }: {
@@ -36,11 +38,36 @@ export function DiagramFrame({
   onReset: () => void;
   playing: boolean;
   onTogglePlay: () => void;
+  speed?: number;
+  onSpeedChange?: (n: number) => void;
   children: React.ReactNode;
   actions?: React.ReactNode;
 }) {
+  const region = useRef<HTMLElement>(null);
+
+  // Arrow keys step, space toggles playback — but only while the diagram has
+  // focus, so they never hijack normal page scrolling.
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      onStep((step + 1) % steps);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      onStep((step - 1 + steps) % steps);
+    } else if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      onTogglePlay();
+    }
+  };
   return (
-    <figure className="structural-border group my-4">
+    <figure
+      ref={region}
+      tabIndex={0}
+      onKeyDown={onKeyDown}
+      role="group"
+      aria-label={`${label} — interactive diagram`}
+      className="structural-border group my-4 focus:outline-none focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-accent/60"
+    >
       <Crosshairs />
       <span className="tech-label -top-2 left-6">{label}</span>
 
@@ -49,16 +76,47 @@ export function DiagramFrame({
 
         {/* transport */}
         <div className="flex flex-wrap items-center gap-2 border-t border-line/10 pt-5">
-          <ControlButton onClick={onTogglePlay} wide>
+          <ControlButton
+            onClick={() => onStep((step - 1 + steps) % steps)}
+            label="Previous step"
+          >
+            <span aria-hidden>&#9664;</span>
+          </ControlButton>
+
+          <ControlButton onClick={onTogglePlay} wide label={playing ? "Pause" : "Play"}>
             {playing ? "Pause" : "Play"}
           </ControlButton>
+
           <ControlButton
             onClick={() => onStep((step + 1) % steps)}
-            disabled={playing}
+            label="Next step"
           >
-            Step
+            <span aria-hidden>&#9654;</span>
           </ControlButton>
-          <ControlButton onClick={onReset}>Reset</ControlButton>
+
+          <ControlButton onClick={onReset} label="Reset to first step">
+            Reset
+          </ControlButton>
+
+          {onSpeedChange && (
+            <div className="flex items-center gap-1 border border-line/15 p-0.5">
+              {([0.5, 1, 2] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => onSpeedChange(s)}
+                  aria-pressed={speed === s}
+                  aria-label={`${s}x speed`}
+                  className={cn(
+                    "h-7 px-2 font-mono text-nano uppercase tracking-code transition-colors duration-200",
+                    speed === s ? "bg-accent text-base" : "text-dim hover:text-fg"
+                  )}
+                >
+                  {s}&times;
+                </button>
+              ))}
+            </div>
+          )}
 
           {actions}
 
@@ -110,8 +168,11 @@ export function DiagramFrame({
         )}
       </div>
 
-      <figcaption className="border-t border-line/10 px-6 py-4 text-small text-dim sm:px-8">
-        {caption}
+      <figcaption className="flex flex-wrap items-baseline gap-x-6 gap-y-2 border-t border-line/10 px-6 py-4 sm:px-8">
+        <span className="max-w-[70ch] text-small text-dim">{caption}</span>
+        <span className="ml-auto shrink-0 eyebrow whitespace-nowrap">
+          focus + &#8592; &#8594; to step
+        </span>
       </figcaption>
     </figure>
   );
@@ -121,11 +182,13 @@ function ControlButton({
   onClick,
   disabled,
   wide,
+  label,
   children,
 }: {
   onClick: () => void;
   disabled?: boolean;
   wide?: boolean;
+  label?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -133,6 +196,7 @@ function ControlButton({
       type="button"
       onClick={onClick}
       disabled={disabled}
+      aria-label={label}
       className={cn(
         "h-8 border border-line/15 px-3 font-mono text-nano uppercase tracking-code text-fg",
         "transition-colors duration-200 hover:border-line/35 hover:bg-line/[0.04]",
@@ -153,6 +217,7 @@ export function useDiagramPlayer(steps: number, intervalMs = 1100) {
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
+  const [speed, setSpeed] = useState(1);
   const frame = useRef<ReturnType<typeof setInterval>>();
 
   useEffect(() => {
@@ -165,14 +230,16 @@ export function useDiagramPlayer(steps: number, intervalMs = 1100) {
     if (!playing) return;
     frame.current = setInterval(
       () => setStep((s) => (s + 1) % steps),
-      intervalMs
+      intervalMs / speed
     );
     return () => clearInterval(frame.current);
-  }, [playing, steps, intervalMs]);
+  }, [playing, steps, intervalMs, speed]);
 
   return {
     step,
     playing: ready && playing,
+    speed,
+    setSpeed,
     setStep: (n: number) => {
       setPlaying(false);
       setStep(n);

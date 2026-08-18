@@ -61,7 +61,8 @@ function buildFrames(): Frame[] {
 }
 
 export function RingBuffer() {
-  const { step, playing, setStep, togglePlay, reset } = useDiagramPlayer(
+  const { step, playing, speed, setSpeed, setStep, togglePlay, reset } =
+    useDiagramPlayer(
     FRAMES.length,
     950
   );
@@ -81,6 +82,8 @@ export function RingBuffer() {
       onReset={reset}
       playing={playing}
       onTogglePlay={togglePlay}
+      speed={speed}
+      onSpeedChange={setSpeed}
       legend={[
         { color: "var(--dg-idle)", label: "empty slot" },
         { color: "var(--dg-commit)", label: "published" },

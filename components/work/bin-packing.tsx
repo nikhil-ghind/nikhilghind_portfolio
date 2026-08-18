@@ -73,7 +73,8 @@ function reclaim(hosts: Session[][]) {
 const STEPS = ARRIVALS.length + 2; // arrivals, then lease lapse, then settled
 
 export function BinPacking() {
-  const { step, playing, setStep, togglePlay, reset } = useDiagramPlayer(
+  const { step, playing, speed, setSpeed, setStep, togglePlay, reset } =
+    useDiagramPlayer(
     STEPS,
     1300
   );
@@ -106,6 +107,8 @@ export function BinPacking() {
       onReset={reset}
       playing={playing}
       onTogglePlay={togglePlay}
+      speed={speed}
+      onSpeedChange={setSpeed}
       actions={
         <div className="flex items-center gap-1 border border-line/15 p-0.5">
           {(["best", "first"] as const).map((s) => (
