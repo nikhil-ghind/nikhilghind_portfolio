@@ -1,7 +1,7 @@
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
 import { TrustRow } from "@/components/site/trust-row";
-import { Notes } from "@/components/site/notes";
+import { Decisions } from "@/components/site/decisions";
 import { Experience } from "@/components/site/experience";
 import { Education } from "@/components/site/education";
 import { ProfessionalProjects } from "@/components/site/professional-projects";
@@ -15,10 +15,10 @@ import { Footer } from "@/components/site/footer";
 /**
  * Section order follows the argument:
  * claim → credibility → career arc → work shipped on the job → credentials →
- * flagship projects → open source → toolkit → judgment → who → how to reach.
+ * flagship projects → open source → toolkit → trade-offs → who → how to reach.
  *
- * Notes ("How I approach systems work") sits late on purpose: it reads as
- * earned commentary after the evidence, rather than a claim made before it.
+ * Trade-offs sits late on purpose: the decisions read as earned once the work
+ * they came from is already on the page.
  *
  * All copy lives in content/{profile,work,projects}.ts.
  */
@@ -35,7 +35,7 @@ export default function Home() {
         <Work />
         <Projects />
         <Skills />
-        <Notes />
+        <Decisions />
         <About />
         <Contact />
       </main>

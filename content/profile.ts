@@ -12,7 +12,14 @@
  */
 
 export type NavItem = { label: string; href: string };
-export type Note = { title: string; body: string };
+export type Decision = {
+  chose: string;
+  over: string;
+  why: string;
+  /** What the choice cost. A trade-off with no downside is not a trade-off. */
+  cost: string;
+  ref: string;
+};
 export type Credential = {
   title: string;
   org: string;
@@ -130,24 +137,59 @@ export const profile = {
     ],
   },
 
-  /* -------------------------------------------------- philosophy / notes */
+  /* --------------------------------------------------------------- decisions */
   /**
-   * DRAFTED — these are inferred from the résumé's shape, not quoted from it.
-   * Worth rewriting in your own voice before the site goes public.
+   * Real trade-offs from the work above, each naming what was rejected and
+   * why. Judgment is easier to believe when it is shown as a choice with a
+   * cost than when it is asserted as a principle.
    */
-  notes: {
-    eyebrow: "DOC // NOTES",
-    heading: "How I approach systems work",
+  decisions: {
+    eyebrow: "DEC // TRADE-OFFS",
+    heading: "Decisions worth defending",
     items: [
       {
-        title: "Latency is a design constraint, not a tuning phase.",
-        body: "Halving a read path from 2.8s to 1.4s came from changing where data lived — a caching tier in front of Elasticsearch, Cassandra, and a distributed SQL store — not from micro-optimising the old path. The same instinct drives the lock-free work-stealing queue behind billion-file traversals: pick the structure that makes the fast case unavoidable.",
+        chose: "Lock-free ring buffer",
+        over: "Mutex-guarded queue",
+        why: "Under contention the lock was the throughput ceiling, not the work. Per-slot sequence counters make the handoff safe without serialising every producer through one owner.",
+        cost: "Memory ordering has to be right at every step; there is no lock to hide behind.",
+        ref: "BlitzQueue",
       },
       {
-        title: "Money-moving systems are judged on their failure modes.",
-        body: "A deposit pipeline that clears $550M+ a day is only as good as what it does when a bank link drops mid-transaction. Idempotent retries, circuit breakers, and dead-letter replay are the actual product; the happy path is the easy half. That's what took bank-linking reliability to 99.9% and eliminated duplicate ledger postings during outages.",
+        chose: "Best-fit placement",
+        over: "First-fit placement",
+        why: "First fit spreads sessions across every GPU host and strands capacity on all of them. Best fit packs hosts densely, so whole machines drain and can be returned to the pool.",
+        cost: "More expensive to compute per placement, and it needs accurate live capacity.",
+        ref: "CloudPlay",
       },
-    ] as Note[],
+      {
+        chose: "LSM-tree",
+        over: "B-tree",
+        why: "Time-series writes are almost entirely appends at the current timestamp. An LSM turns every disk write sequential and defers the tidying to compaction, off the write path.",
+        cost: "Reads may touch several sorted runs, and compaction spends I/O in the background.",
+        ref: "ClatterDB",
+      },
+      {
+        chose: "A caching tier in front",
+        over: "Optimising the existing queries",
+        why: "The read path crossed Elasticsearch, Cassandra and a distributed SQL store. Tuning each one had a floor; moving where the data lived did not. Latency went 2.8s to 1.4s.",
+        cost: "A cache is a second source of truth, with invalidation to get right.",
+        ref: "Interactive Brokers",
+      },
+      {
+        chose: "Idempotent retries with dead-letter replay",
+        over: "At-most-once delivery",
+        why: "A bank link that drops mid-transaction must not post a duplicate ledger entry. Making every consumer safe to retry took bank-linking reliability to 99.9%.",
+        cost: "Every handler needs a stable idempotency key, and the dead-letter path needs owning.",
+        ref: "Interactive Brokers",
+      },
+      {
+        chose: "Delta checkpointing",
+        over: "Full model snapshots",
+        why: "Most tensor state does not change between checkpoints, so writing all of it spends storage I/O to persist what is already on disk.",
+        cost: "Restore has to reassemble from a base plus deltas rather than reading one file.",
+        ref: "NetApp · ONTAP",
+      },
+    ] as Decision[],
   },
 
   /* -------------------------------------------------------------- experience */
