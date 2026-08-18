@@ -1,13 +1,30 @@
+"use client";
+
+import { useState } from "react";
+import { cn } from "@/lib/utils";
 import { githubUrl, projectGroups } from "@/content/projects";
 import type { Project } from "@/content/projects";
 import { ButtonLink, Container, Eyebrow, Section } from "./primitives";
+import { MOBILE_HIDDEN, ShowMore } from "./show-more";
+
+/**
+ * Cards shown per group on a phone before the reader asks for more. One keeps
+ * each domain represented while cutting the section from 17 cards to 5.
+ */
+const MOBILE_PER_GROUP = 1;
 
 /**
  * Repo catalogue, grouped by domain. Every card links to its source. The four
  * projects with full write-ups appear in Selected work instead, not here.
  */
 export function Projects() {
+  const [expanded, setExpanded] = useState(false);
   if (!projectGroups.length) return null;
+
+  const hidden = projectGroups.reduce(
+    (n, g) => n + Math.max(0, g.items.length - MOBILE_PER_GROUP),
+    0
+  );
 
   return (
     <Section id="projects" surface="panel">
@@ -40,13 +57,28 @@ export function Projects() {
               </div>
 
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {group.items.map((p) => (
-                  <ProjectCard key={p.repo} project={p} />
+                {group.items.map((p, i) => (
+                  <ProjectCard
+                    key={p.repo}
+                    project={p}
+                    className={
+                      !expanded && i >= MOBILE_PER_GROUP
+                        ? MOBILE_HIDDEN
+                        : undefined
+                    }
+                  />
                 ))}
               </ul>
             </div>
           ))}
         </div>
+
+        <ShowMore
+          expanded={expanded}
+          onToggle={() => setExpanded((e) => !e)}
+          hiddenCount={hidden}
+          noun="repositories"
+        />
 
         <div className="mt-16 flex flex-wrap gap-3">
           <ButtonLink href={githubUrl} variant="ghost">
@@ -58,9 +90,15 @@ export function Projects() {
   );
 }
 
-function ProjectCard({ project: p }: { project: Project }) {
+function ProjectCard({
+  project: p,
+  className,
+}: {
+  project: Project;
+  className?: string;
+}) {
   return (
-    <li className="structural-border group flex flex-col p-5">
+    <li className={cn("structural-border group flex flex-col p-5", className)}>
       <div className="mb-3 flex items-baseline justify-between gap-3">
         <a
           href={p.repo}

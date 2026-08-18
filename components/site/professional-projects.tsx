@@ -1,6 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import { profile } from "@/content/profile";
 import type { ProfessionalProject } from "@/content/profile";
+import { cn } from "@/lib/utils";
 import { Chip, Container, Crosshairs, Eyebrow, Heading, Lead, Section } from "./primitives";
+import { MOBILE_HIDDEN, ShowMore } from "./show-more";
+
+/** Cards shown on a phone before the reader asks for more. */
+const MOBILE_LIMIT = 4;
 
 /**
  * Work shipped on the job, as discrete projects rather than bullets hanging
@@ -8,8 +16,11 @@ import { Chip, Container, Crosshairs, Eyebrow, Heading, Lead, Section } from "./
  * these against the open-source projects further down.
  */
 export function ProfessionalProjects() {
+  const [expanded, setExpanded] = useState(false);
   const { professionalProjects: pp } = profile;
   if (!pp.items.length) return null;
+
+  const hidden = Math.max(0, pp.items.length - MOBILE_LIMIT);
 
   return (
     <Section id="professional" surface="panel">
@@ -19,18 +30,39 @@ export function ProfessionalProjects() {
         <Lead className="mb-14">{pp.lead}</Lead>
 
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {pp.items.map((item) => (
-            <ProjectCard key={item.title} item={item} />
+          {pp.items.map((item, i) => (
+            <ProjectCard
+              key={item.title}
+              item={item}
+              className={
+                !expanded && i >= MOBILE_LIMIT ? MOBILE_HIDDEN : undefined
+              }
+            />
           ))}
         </ul>
+
+        <ShowMore
+          expanded={expanded}
+          onToggle={() => setExpanded((e) => !e)}
+          hiddenCount={hidden}
+          noun="projects"
+        />
       </Container>
     </Section>
   );
 }
 
-function ProjectCard({ item }: { item: ProfessionalProject }) {
+function ProjectCard({
+  item,
+  className,
+}: {
+  item: ProfessionalProject;
+  className?: string;
+}) {
   return (
-    <li className="structural-border group/card flex flex-col p-5">
+    <li
+      className={cn("structural-border group/card flex flex-col p-5", className)}
+    >
       <Crosshairs />
 
       <div className="mb-4 flex items-baseline justify-between gap-3">
