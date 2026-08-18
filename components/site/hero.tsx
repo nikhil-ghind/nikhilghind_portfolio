@@ -15,35 +15,35 @@ export function Hero() {
           BACKEND × DISTRIBUTED SYSTEMS
         </span>
 
-        {/* vertical hairline at the quarter mark */}
-        <div
-          className="absolute bottom-0 left-1/4 top-0 -z-10 hidden w-px bg-line/10 md:block"
-          aria-hidden
-        />
-
-        <HeroGlyph />
-
         <Container className="relative py-14">
-          <p className="eyebrow mb-8">{hero.kicker}</p>
+          {/* copy left, diagram right — the glyph gets its own column so it
+              sits beside the text rather than behind it */}
+          <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
+            <div>
+              <p className="eyebrow mb-8">{hero.kicker}</p>
 
-          <Rich
-            as="h1"
-            html={hero.title}
-            className="mb-8 max-w-[22ch] font-sans text-hero font-medium tracking-tight text-fg [&_em]:not-italic [&_em]:font-normal [&_em]:text-accent"
-          />
+              <Rich
+                as="h1"
+                html={hero.title}
+                className="mb-8 max-w-[22ch] font-sans text-hero font-medium tracking-tight text-fg [&_em]:not-italic [&_em]:font-normal [&_em]:text-accent"
+              />
 
-          <p className="mb-12 max-w-[56ch] text-lead text-dim">{hero.sub}</p>
+              <p className="mb-12 max-w-[56ch] text-lead text-dim">{hero.sub}</p>
 
-          <div className="mb-12 flex flex-wrap items-center gap-3">
-            {hero.actions.map((a) => (
-              <ButtonLink key={a.href} href={a.href} variant={a.variant}>
-                {a.label}
-              </ButtonLink>
-            ))}
+              <div className="flex flex-wrap items-center gap-3">
+                {hero.actions.map((a) => (
+                  <ButtonLink key={a.href} href={a.href} variant={a.variant}>
+                    {a.label}
+                  </ButtonLink>
+                ))}
+              </div>
+            </div>
+
+            <HeroGlyph />
           </div>
 
-          {/* byline sits below the claim */}
-          <div className="flex flex-wrap items-center gap-4 border-t border-line/10 pt-6">
+          {/* byline spans the full width, below both columns */}
+          <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line/10 pt-6">
             {photo && (
               <Image
                 src={photo}
