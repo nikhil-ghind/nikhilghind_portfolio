@@ -14,7 +14,7 @@ import { Footer } from "@/components/site/footer";
 
 /**
  * Section order follows the argument:
- * claim → credibility → career arc → credentials → work shipped on the job →
+ * claim → credibility → career arc → work shipped on the job → credentials →
  * flagship projects → open source → toolkit → judgment → who → how to reach.
  *
  * Notes ("How I approach systems work") sits late on purpose: it reads as
@@ -30,8 +30,8 @@ export default function Home() {
         <Hero />
         <TrustRow />
         <Experience />
-        <Education />
         <ProfessionalProjects />
+        <Education />
         <Work />
         <Projects />
         <Skills />

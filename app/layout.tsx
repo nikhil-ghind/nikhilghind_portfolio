@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { profile } from "@/content/profile";
 import { Backdrop } from "@/components/site/backdrop";
+import { BackToTop } from "@/components/site/back-to-top";
 
 /**
  * The three families the source site self-hosts:
@@ -91,6 +92,7 @@ export default function RootLayout({
         </a>
         <Backdrop />
         {children}
+        <BackToTop />
         <Analytics />
       </body>
     </html>

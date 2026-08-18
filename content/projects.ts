@@ -2,9 +2,9 @@
  * ---------------------------------------------------------------------------
  * PROJECT CATALOGUE — curated from github.com/nikhil-ghind.
  *
- * Grouped by domain. Descriptions are condensed from each repo's own
- * description; every entry links to its source. Coursework, forks, and empty
- * repos are deliberately excluded.
+ * Grouped by domain, three per group. Descriptions are condensed from each
+ * repo's own description; every entry links to its source. Coursework, forks,
+ * and empty repos are deliberately excluded.
  *
  * The four projects with full write-ups live in content/work.ts and render in
  * the Selected work section, so they are deliberately absent here — no card
@@ -44,12 +44,12 @@ export const projectGroups: ProjectGroup[] = [
         tags: ["Raft", "Consensus", "Replication"],
       },
       {
-        name: "chophouse",
-        repo: "https://github.com/nikhil-ghind/chophouse",
-        language: "Go",
+        name: "cluster-runner",
+        repo: "https://github.com/nikhil-ghind/cluster-runner",
+        language: "Rust",
         blurb:
-          "Master-executor video transcoding pipeline with gRPC, etcd lease-based failure detection, scatter-gather queries, and work stealing.",
-        tags: ["gRPC", "etcd", "Work stealing", "Fault tolerance"],
+          "HPC cluster CI runner — Rust/Python job dispatcher with per-job cgroup and namespace isolation across hybrid-cloud Kubernetes.",
+        tags: ["cgroups", "Namespaces", "HPC", "Terraform"],
       },
       {
         name: "hermes",
@@ -58,14 +58,6 @@ export const projectGroups: ProjectGroup[] = [
         blurb:
           "Low-latency caching service with a three-tier LRU → Redis → Cassandra read-through/write-through cache and request coalescing.",
         tags: ["Caching", "Redis", "Cassandra", "Low-latency"],
-      },
-      {
-        name: "cluster-runner",
-        repo: "https://github.com/nikhil-ghind/cluster-runner",
-        language: "Rust",
-        blurb:
-          "HPC cluster CI runner — Rust/Python job dispatcher with per-job cgroup and namespace isolation across hybrid-cloud Kubernetes.",
-        tags: ["cgroups", "Namespaces", "HPC", "Terraform"],
       },
     ],
   },
@@ -159,14 +151,6 @@ export const projectGroups: ProjectGroup[] = [
         blurb:
           "Two-tower dual-encoder retrieval with in-batch negatives and FAISS ANN, evaluated on Recall@K and MRR.",
         tags: ["Dual encoder", "FAISS", "Embeddings"],
-      },
-      {
-        name: "percept_stream",
-        repo: "https://github.com/nikhil-ghind/percept_stream",
-        language: "Python / C++",
-        blurb:
-          "DETR fine-tuning with ONNX INT8 quantization and a C++ OpenCV inference pipeline running at 30+ FPS.",
-        tags: ["DETR", "ONNX", "Quantization"],
       },
     ],
   },

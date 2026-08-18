@@ -91,10 +91,7 @@ export const profile = {
   nav: [
     { label: "Experience", href: "#experience" },
     { label: "Education", href: "#education" },
-    { label: "Professional", href: "#professional" },
     { label: "Work", href: "#work" },
-    { label: "Projects", href: "#projects" },
-    { label: "Skills", href: "#skills" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ] as NavItem[],

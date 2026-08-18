@@ -12,16 +12,15 @@ export function Hero() {
       {/* framed panel with corner marks and a pinned label, as on the source */}
       <div className="relative">
         <Crosshairs />
-        <span className="tech-label -top-2 left-10">
-          BACKEND × DISTRIBUTED SYSTEMS
-        </span>
 
         <Container className="relative py-14">
           {/* copy left, diagram right — the glyph gets its own column so it
               sits beside the text rather than behind it */}
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div>
-              {/* the name leads; the thesis follows as the subhead */}
+              {/* discipline sits above the name; role and location below it */}
+              <p className="eyebrow mb-4">{hero.kicker}</p>
+
               <h1 className="mb-3 text-name font-medium leading-[0.95] tracking-tighter text-fg">
                 {name}
               </h1>
@@ -30,8 +29,6 @@ export function Hero() {
                 <span className="text-fg">{role}</span>
                 <span aria-hidden>·</span>
                 <span>{profile.location}</span>
-                <span aria-hidden>·</span>
-                <span>{hero.kicker}</span>
               </p>
 
               <Rich
