@@ -105,6 +105,12 @@ export const profile = {
     title:
       "I build high-throughput backend systems that <em>hold under real load</em>.",
     sub: "I spend my time on the parts of a system that decide whether it holds up — storage engines, caching layers, and the messaging paths underneath trading and payments platforms. Five years of that at Interactive Brokers and NetApp, in Java and C++, and I am finishing an MS in Computer Science at San José State alongside it. I am looking for Software Engineer roles now.",
+    /**
+     * Phone variant. Keeps all four facts the long one carries — what I work
+     * on, where, the degree, and the job search — in half the words.
+     */
+    subShort:
+      "Backend and distributed systems — five years across trading and payments infrastructure at Interactive Brokers and NetApp. Finishing an MS at San José State, and looking for Software Engineer roles now.",
     availability: {
       show: true,
       label: "Open to SWE roles — backend, distributed systems, AI infra",

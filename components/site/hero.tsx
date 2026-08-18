@@ -29,7 +29,13 @@ export function Hero() {
                 className="mb-8 max-w-[22ch] font-sans text-hero font-medium tracking-tight text-fg [&_em]:not-italic [&_em]:font-normal [&_em]:text-accent"
               />
 
-              <p className="mb-12 max-w-[56ch] text-lead text-dim">{hero.sub}</p>
+              {/* full thesis on a wide screen, condensed on a phone */}
+              <p className="mb-10 max-w-[56ch] text-lead text-dim sm:hidden">
+                {hero.subShort}
+              </p>
+              <p className="mb-12 hidden max-w-[56ch] text-lead text-dim sm:block">
+                {hero.sub}
+              </p>
 
               <div className="flex flex-wrap items-center gap-3">
                 {hero.actions.map((a) => (
