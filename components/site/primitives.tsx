@@ -122,15 +122,29 @@ export function Heading({
   );
 }
 
+/**
+ * Section lead. Most leads restate what the heading already says, so they can
+ * be dropped on a phone to cut scroll — pass `secondary` where that is true.
+ */
 export function Lead({
   children,
   className,
+  secondary,
 }: {
   children: React.ReactNode;
   className?: string;
+  secondary?: boolean;
 }) {
   return (
-    <p className={cn("max-w-[62ch] text-lead text-dim", className)}>{children}</p>
+    <p
+      className={cn(
+        "max-w-[62ch] text-lead text-dim",
+        secondary && "hidden sm:block",
+        className
+      )}
+    >
+      {children}
+    </p>
   );
 }
 

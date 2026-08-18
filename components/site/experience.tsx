@@ -21,7 +21,7 @@ export function Experience() {
       <Container>
         <Eyebrow>{experience.eyebrow}</Eyebrow>
         <Heading html={experience.heading} className="mb-5" />
-        <Lead className="mb-16">{experience.lead}</Lead>
+        <Lead secondary className="mb-16">{experience.lead}</Lead>
 
         <ol className="relative">
           {/* the rail */}

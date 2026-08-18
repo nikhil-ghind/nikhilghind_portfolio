@@ -53,7 +53,9 @@ export function Projects() {
                 <h3 className="text-h3 font-medium tracking-snug text-fg">
                   {group.label}
                 </h3>
-                <p className="mt-2 text-small text-dim">{group.note}</p>
+                <p className="mt-2 hidden text-small text-dim sm:block">
+                  {group.note}
+                </p>
               </div>
 
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

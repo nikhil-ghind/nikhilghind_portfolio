@@ -27,7 +27,7 @@ export function ProfessionalProjects() {
       <Container>
         <Eyebrow>{pp.eyebrow}</Eyebrow>
         <Heading html={pp.heading} className="mb-5" />
-        <Lead className="mb-14">{pp.lead}</Lead>
+        <Lead secondary className="mb-14">{pp.lead}</Lead>
 
         <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {pp.items.map((item, i) => (

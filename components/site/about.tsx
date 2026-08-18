@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import { cn } from "@/lib/utils";
 import { Container, Eyebrow, Heading, Lead, Section } from "./primitives";
 import { StackTrajectory } from "./stack-trajectory";
 import type { Credential } from "@/content/profile";
@@ -11,7 +12,7 @@ export function About() {
       <Container>
         <Eyebrow>{about.eyebrow}</Eyebrow>
         <Heading html={about.heading} className="mb-5" />
-        <Lead className="mb-12">{about.lead}</Lead>
+        <Lead secondary className="mb-12">{about.lead}</Lead>
 
         <div className="mb-16">
           <StackTrajectory />
@@ -19,10 +20,15 @@ export function About() {
 
         <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:gap-20">
           <div className="flex flex-col gap-6">
+            {/* the opening paragraph carries the gist; the rest is detail
+                a phone reader can do without */}
             {about.body.map((para, i) => (
               <p
                 key={i}
-                className="max-w-[62ch] font-serif text-lead leading-essay text-fg/85"
+                className={cn(
+                  "max-w-[62ch] font-serif text-lead leading-essay text-fg/85",
+                  i > 0 && "hidden sm:block"
+                )}
               >
                 {para}
               </p>

@@ -25,7 +25,7 @@ export function Work() {
         <h2 className="mb-4 text-h1 font-medium tracking-snugger text-fg">
           Selected work
         </h2>
-        <p className="mb-16 max-w-[58ch] text-lead text-dim">
+        <p className="mb-16 hidden max-w-[58ch] text-lead text-dim sm:block">
           Four projects, each traced from the constraint that shaped it through
           to what it bought. Every one opens a page with an interactive
           walkthrough of how it actually works.
@@ -65,10 +65,14 @@ function WorkRow({ item }: { item: WorkItem }) {
         <h3 className="mb-3 max-w-[30ch] text-h3 font-medium tracking-snug text-fg">
           {item.title}
         </h3>
-        <p className="mb-9 max-w-[62ch] text-body text-dim">{item.hook}</p>
+        <p className="mb-4 max-w-[62ch] text-body text-dim sm:mb-9">
+          {item.hook}
+        </p>
 
         {/* the signal path: constraint -> structure -> outcome */}
-        <ol className="grid gap-y-6 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-y-0">
+        {/* the causal chain is three paragraphs per row; on a phone it is
+            the bulk of the scroll, and the project page carries it anyway */}
+        <ol className="hidden gap-y-6 sm:grid md:grid-cols-[1fr_auto_1fr_auto_1fr] md:gap-y-0">
           {item.beats.map((beat, i) => (
             <li key={beat.term} className="contents">
               <div className="md:px-0">
@@ -95,7 +99,7 @@ function WorkRow({ item }: { item: WorkItem }) {
           ))}
         </ol>
 
-        <div className="mt-9 flex flex-wrap items-center gap-4">
+        <div className="mt-5 flex flex-wrap items-center gap-4 sm:mt-9">
           <div className="flex flex-wrap items-center gap-1.5">
             {item.stack.map((s) => (
               <Chip key={s}>{s}</Chip>

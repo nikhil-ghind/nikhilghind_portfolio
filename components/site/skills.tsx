@@ -11,7 +11,7 @@ export function Skills() {
       <Container>
         <Eyebrow>{skills.eyebrow}</Eyebrow>
         <Heading html={skills.heading} className="mb-5" />
-        <Lead className="mb-14">{skills.lead}</Lead>
+        <Lead secondary className="mb-14">{skills.lead}</Lead>
 
         <dl className="grid gap-10 md:grid-cols-2">
           {skills.groups.map((g) => (
