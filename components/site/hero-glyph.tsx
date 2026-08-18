@@ -11,7 +11,7 @@
 export function HeroGlyph() {
   return (
     <div
-      className="pointer-events-none absolute inset-0 hidden select-none items-center justify-center opacity-[0.22] lg:flex"
+      className="pointer-events-none absolute inset-0 hidden select-none items-center justify-center opacity-[0.55] lg:flex"
       aria-hidden
     >
       <svg
@@ -20,8 +20,8 @@ export function HeroGlyph() {
         viewBox="0 0 100 100"
         fill="none"
         stroke="currentColor"
-        strokeWidth="0.25"
-        className="animate-spin-slow text-fg"
+        strokeWidth="0.4"
+        className="animate-spin-slow text-dim"
       >
         <circle cx="50" cy="50" r="45" strokeDasharray="0.5 2" />
         <circle cx="50" cy="50" r="32" />

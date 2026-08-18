@@ -77,7 +77,7 @@ export function Hero() {
           {/* byline spans the full width, below both columns */}
           <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line/10 pt-6">
             {hero.availability.show && (
-              <p className="ml-auto flex items-center gap-2 font-mono text-nano uppercase tracking-code text-dim">
+              <p className="flex items-center gap-2 font-mono text-nano uppercase tracking-code text-dim">
                 <span
                   className="flex h-2 w-2 items-center justify-center rounded-pill border border-accent/50"
                   aria-hidden
