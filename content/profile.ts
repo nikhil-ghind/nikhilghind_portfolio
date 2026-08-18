@@ -525,7 +525,7 @@ export const profile = {
     terminal: {
       show: true,
       lines: [
-        "whoami → nikhil ghind · backend + distributed systems · san jose, ca",
+        "whoami → nikhil ghind · backend + distributed systems · bay area, ca",
         "uptime → 5 yrs production · $550M+/day cleared · 10B+ files indexed",
         "status → open to software engineer roles",
       ],
