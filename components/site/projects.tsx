@@ -12,7 +12,7 @@ export function Projects() {
   return (
     <Section id="projects" surface="panel">
       <Container>
-        <Eyebrow>SYS // PROJECTS</Eyebrow>
+        <Eyebrow>SYS // OPEN SOURCE</Eyebrow>
         <h2 className="mb-4 text-h1 font-medium tracking-snugger text-fg">
           Open source
         </h2>

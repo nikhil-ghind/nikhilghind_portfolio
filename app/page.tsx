@@ -4,6 +4,7 @@ import { TrustRow } from "@/components/site/trust-row";
 import { Notes } from "@/components/site/notes";
 import { Experience } from "@/components/site/experience";
 import { Education } from "@/components/site/education";
+import { ProfessionalProjects } from "@/components/site/professional-projects";
 import { Work } from "@/components/site/work";
 import { Projects } from "@/components/site/projects";
 import { Skills } from "@/components/site/skills";
@@ -13,8 +14,8 @@ import { Footer } from "@/components/site/footer";
 
 /**
  * Section order follows the argument:
- * claim → credibility → track record → credentials → flagship work →
- * open source → toolkit → judgment → who → how to reach.
+ * claim → credibility → career arc → credentials → work shipped on the job →
+ * flagship projects → open source → toolkit → judgment → who → how to reach.
  *
  * Notes ("How I approach systems work") sits late on purpose: it reads as
  * earned commentary after the evidence, rather than a claim made before it.
@@ -30,6 +31,7 @@ export default function Home() {
         <TrustRow />
         <Experience />
         <Education />
+        <ProfessionalProjects />
         <Work />
         <Projects />
         <Skills />

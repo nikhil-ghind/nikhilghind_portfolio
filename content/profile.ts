@@ -22,23 +22,27 @@ export type Credential = {
 };
 export type SocialLink = { label: string; href: string; handle?: string };
 
-export type Role = {
-  company: string;
+export type SkillGroup = { label: string; items: string[] };
+
+export type TimelineEntry = {
+  id: string;
+  org: string;
   href?: string;
-  /** Multiple titles when the same employer covered a promotion. */
-  positions: {
-    title: string;
-    window: string;
-    current?: boolean;
-    /** Role starts in the future — rendered as scope, not achievements. */
-    incoming?: boolean;
-    bullets: string[];
-  }[];
-  location?: string;
+  title: string;
+  window: string;
+  state: "incoming" | "current" | "past";
+  summary: string;
   stack: string[];
 };
 
-export type SkillGroup = { label: string; items: string[] };
+export type ProfessionalProject = {
+  title: string;
+  org: string;
+  window: string;
+  outcome: string;
+  detail: string;
+  stack: string[];
+};
 
 /** One era of work, and how deep in the stack it sat. */
 export type StackEra = {
@@ -83,6 +87,7 @@ export const profile = {
   nav: [
     { label: "Experience", href: "#experience" },
     { label: "Education", href: "#education" },
+    { label: "Professional", href: "#professional" },
     { label: "Work", href: "#work" },
     { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
@@ -139,105 +144,185 @@ export const profile = {
   },
 
   /* -------------------------------------------------------------- experience */
+  /**
+   * The career arc only. Deliberately thin — what was actually built lives in
+   * `professionalProjects` below, so this reads as a timeline rather than a
+   * résumé with bullet lists.
+   */
   experience: {
     eyebrow: "DAT // EXPERIENCE",
     heading: "Five years shipping to production",
-    roles: [
+    lead: "From payments and trading infrastructure at the service tier, down to storage engines and GPU datacenters.",
+    timeline: [
       {
-        company: "NVIDIA",
+        id: "nvidia",
+        org: "NVIDIA",
         href: "https://www.nvidia.com",
-        location: "Santa Clara, CA",
-        stack: [
-          "Python",
-          "Bash",
-          "Kubernetes",
-          "Slurm",
-          "HPC",
-          "Telemetry",
-          "GPU Compute",
-        ],
-        positions: [
-          {
-            title: "Software Engineer Intern · AI and Systems Software",
-            window: "Fall 2026 — Incoming",
-            incoming: true,
-            bullets: [
-              "Joining the AI and Systems Software team to work on **reliability of large-scale GPU datacenter infrastructure** — triaging failures across compute clusters and separating software faults from configuration and hardware ones.",
-              "Correlating **logs and telemetry** to trace job failures back to system-level causes, and reporting on **MTBF/MTBI** reliability metrics to drive infrastructure improvements.",
-              "Working across **OS, container, and GPU compute** layers on hardware validation and large-scale workload analysis.",
-            ],
-          },
-        ],
+        title: "Software Engineer Intern · AI and Systems Software",
+        window: "Fall 2026",
+        state: "incoming",
+        summary:
+          "Joining to work on the reliability of large-scale GPU datacenter infrastructure — failure triage, telemetry correlation, and MTBF/MTBI reporting across compute clusters.",
+        stack: ["Python", "Bash", "Kubernetes", "Slurm", "HPC"],
       },
       {
-        company: "NetApp",
+        id: "netapp",
+        org: "NetApp",
         href: "https://www.netapp.com",
-        stack: ["C++", "PyTorch", "SQLite", "ONTAP", "Multithreading"],
-        positions: [
-          {
-            title: "Software Engineer Intern",
-            window: "June 2026 — Present",
-            current: true,
-            bullets: [
-              "Cut metadata scans from **8–10 hours to 45 minutes** across **10B+ files** by rebuilding NetApp's metadata engine as GUFI, a multithreaded C++ indexer with a custom SQL query engine.",
-              "Sustained near-linear **multi-core scaling** on billion-file traversals with a **lock-free work-stealing queue**, per-thread database connections, and careful cache-aware memory layout in modern C++.",
-              "Accelerated model checkpointing on the **ONTAP** distributed storage platform via **delta checkpointing** in PyTorch, persisting only changed tensor state to cut write time and storage I/O.",
-            ],
-          },
-        ],
+        title: "Software Engineer Intern",
+        window: "June 2026 — Present",
+        state: "current",
+        summary:
+          "Rebuilding metadata tooling for billion-file storage estates in modern C++, and cutting checkpoint cost for PyTorch models on ONTAP.",
+        stack: ["C++", "PyTorch", "SQLite", "ONTAP"],
       },
       {
-        company: "Interactive Brokers",
+        id: "ibkr2",
+        org: "Interactive Brokers",
         href: "https://www.interactivebrokers.com",
-        stack: [
-          "Java",
-          "Spring Boot",
-          "Kafka",
-          "Kubernetes",
-          "Cassandra",
-          "Elasticsearch",
-          "PostgreSQL",
-          "React",
-        ],
-        positions: [
-          {
-            title: "Software Engineer II",
-            window: "January 2023 — June 2025",
-            bullets: [
-              "Generated **$200M+ in new business** with an event-driven Open Banking gateway in Java and Spring Boot integrating **Plaid**, fronted by React, serving **500k+ users**.",
-              "Halved read latency from **2.8s to 1.4s** with a low-latency Java caching microservice on Kubernetes fronting Elasticsearch, Cassandra, and a distributed SQL store, serving **~100k requests per 10 minutes**.",
-              "Cut transaction processing time **90%** by refactoring legacy workflows into an FHSA regulatory-compliance Spring Boot microservice with REST APIs and SQL-backed audit trails shipped into production.",
-              "Reduced **mean time to resolve** incidents **60%** with Java log aggregation into Cassandra and Elasticsearch dashboards across distributed trading infrastructure.",
-              "Hardened bank-linking reliability to **99.9%** with idempotent retries, circuit breakers, and dead-letter replay on Kafka consumers, eliminating duplicate ledger postings during outages.",
-              "Owned services end to end across code review, JUnit/integration testing, and CI/CD release, raising coverage on critical funding paths to **85%+**.",
-            ],
-          },
-          {
-            title: "Software Engineer I",
-            window: "July 2020 — December 2022",
-            bullets: [
-              "Enabled processing of **$550M+ in daily deposits** across **23 currencies** by architecting an event-driven Java/Spring pipeline on Kafka over a distributed SQL ledger, cutting unidentified deposits **50%**.",
-              "Automated reconciliation with a rules-based matching engine over PostgreSQL, tuning SQL joins, window functions, and indexes to remove **thousands of monthly** manual touches on wire and ACH deposits.",
-              "Mentored **5 new engineers** through an onboarding program on Java services, Kafka messaging, and deployment workflows, cutting ramp-up to first production commit.",
-            ],
-          },
-        ],
+        title: "Software Engineer II",
+        window: "January 2023 — June 2025",
+        state: "past",
+        summary:
+          "Owned funding and Open Banking services end to end — build, review, test, release — for a platform serving 500k+ users.",
+        stack: ["Java", "Spring Boot", "Kafka", "Kubernetes", "React"],
       },
       {
-        company: "Debian",
-        href: "https://www.debian.org",
-        stack: ["Python", "Open Source"],
-        positions: [
-          {
-            title: "Google Summer of Code — Student Developer",
-            window: "May 2019 — August 2019",
-            bullets: [
-              "Built a Python web crawler for **open-source security tracking** that normalized vulnerability patches across upstream repositories into structured records.",
-            ],
-          },
-        ],
+        id: "ibkr1",
+        org: "Interactive Brokers",
+        href: "https://www.interactivebrokers.com",
+        title: "Software Engineer I",
+        window: "July 2020 — December 2022",
+        state: "past",
+        summary:
+          "Built the event-driven deposit and reconciliation pipeline behind the firm's daily cash flow, and mentored five engineers onto it.",
+        stack: ["Java", "Spring", "Kafka", "PostgreSQL"],
       },
-    ] as Role[],
+      {
+        id: "debian",
+        org: "Debian",
+        href: "https://www.debian.org",
+        title: "Google Summer of Code — Student Developer",
+        window: "May 2019 — August 2019",
+        state: "past",
+        summary:
+          "Wrote a Python crawler for open-source security tracking, normalising vulnerability patches across upstream repositories.",
+        stack: ["Python", "Open Source"],
+      },
+    ] as TimelineEntry[],
+  },
+
+  /* --------------------------------------------------- professional projects */
+  /**
+   * What was actually built on the job. These were the résumé bullets; as
+   * discrete projects they carry their own outcome and stack, which is how a
+   * reader can compare them against the open-source work.
+   */
+  professionalProjects: {
+    eyebrow: "DAT // PROFESSIONAL WORK",
+    heading: "Built on the job",
+    lead: "Systems shipped into production at NetApp, Interactive Brokers, and Debian.",
+    items: [
+      {
+        title: "GUFI metadata indexer",
+        org: "NetApp",
+        window: "2026",
+        outcome: "8–10 hours → 45 minutes",
+        detail:
+          "Rebuilt the metadata engine as a multithreaded C++ indexer with a custom SQL query engine, cutting full scans across 10B+ files from most of a working day to under an hour.",
+        stack: ["C++", "SQLite", "Multithreading"],
+      },
+      {
+        title: "Lock-free billion-file traversal",
+        org: "NetApp",
+        window: "2026",
+        outcome: "near-linear multi-core scaling",
+        detail:
+          "Sustained scaling on billion-file traversals with a lock-free work-stealing queue, per-thread database connections, and cache-aware memory layout in modern C++.",
+        stack: ["C++", "Lock-free", "Concurrency"],
+      },
+      {
+        title: "Delta checkpointing on ONTAP",
+        org: "NetApp",
+        window: "2026",
+        outcome: "reduced write time and storage I/O",
+        detail:
+          "Accelerated model checkpointing on the ONTAP distributed storage platform by persisting only changed tensor state rather than full snapshots.",
+        stack: ["PyTorch", "ONTAP", "Distributed storage"],
+      },
+      {
+        title: "Open Banking gateway",
+        org: "Interactive Brokers",
+        window: "2023 — 25",
+        outcome: "$200M+ in new business",
+        detail:
+          "Event-driven gateway in Java and Spring Boot integrating Plaid, fronted by React, serving 500k+ users.",
+        stack: ["Java", "Spring Boot", "Plaid", "React"],
+      },
+      {
+        title: "Low-latency caching microservice",
+        org: "Interactive Brokers",
+        window: "2023 — 25",
+        outcome: "2.8s → 1.4s read latency",
+        detail:
+          "Caching tier on Kubernetes fronting Elasticsearch, Cassandra, and a distributed SQL store, serving ~100k requests per 10 minutes.",
+        stack: ["Java", "Kubernetes", "Elasticsearch", "Cassandra"],
+      },
+      {
+        title: "Bank-linking reliability",
+        org: "Interactive Brokers",
+        window: "2023 — 25",
+        outcome: "99.9% reliability",
+        detail:
+          "Hardened Kafka consumers with idempotent retries, circuit breakers, and dead-letter replay, eliminating duplicate ledger postings during outages.",
+        stack: ["Kafka", "Java", "Fault tolerance"],
+      },
+      {
+        title: "FHSA regulatory-compliance service",
+        org: "Interactive Brokers",
+        window: "2023 — 25",
+        outcome: "90% faster transaction processing",
+        detail:
+          "Refactored legacy workflows into a Spring Boot microservice with REST APIs and SQL-backed audit trails, shipped into production.",
+        stack: ["Spring Boot", "REST", "SQL"],
+      },
+      {
+        title: "Observability for trading infrastructure",
+        org: "Interactive Brokers",
+        window: "2023 — 25",
+        outcome: "60% lower mean time to resolve",
+        detail:
+          "Java log aggregation into Cassandra with Elasticsearch dashboards, across distributed trading infrastructure.",
+        stack: ["Java", "Cassandra", "Elasticsearch"],
+      },
+      {
+        title: "Multi-currency deposit pipeline",
+        org: "Interactive Brokers",
+        window: "2020 — 22",
+        outcome: "$550M+ processed daily",
+        detail:
+          "Event-driven Java/Spring pipeline on Kafka over a distributed SQL ledger, handling 23 currencies and cutting unidentified deposits by 50%.",
+        stack: ["Java", "Spring", "Kafka", "Distributed SQL"],
+      },
+      {
+        title: "Automated reconciliation engine",
+        org: "Interactive Brokers",
+        window: "2020 — 22",
+        outcome: "thousands of manual touches removed monthly",
+        detail:
+          "Rules-based matching engine over PostgreSQL, tuning joins, window functions, and indexes across wire and ACH deposits.",
+        stack: ["PostgreSQL", "SQL", "Java"],
+      },
+      {
+        title: "Open-source security crawler",
+        org: "Debian · GSoC",
+        window: "2019",
+        outcome: "normalised upstream patch data",
+        detail:
+          "Python web crawler for open-source security tracking, turning vulnerability patches across upstream repositories into structured records.",
+        stack: ["Python", "Crawling"],
+      },
+    ] as ProfessionalProject[],
   },
 
   /* ----------------------------------------------------------------- skills */
