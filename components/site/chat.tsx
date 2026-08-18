@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Crosshairs } from "./primitives";
+import { ChatMarkdown } from "./chat-markdown";
 
 /**
  * Portfolio assistant.
@@ -179,14 +180,15 @@ export function Chat() {
                 <p className="eyebrow mb-1.5">
                   {m.role === "user" ? "You" : "Assistant"}
                 </p>
-                <p
-                  className={cn(
-                    "whitespace-pre-wrap text-small",
-                    m.role === "user" ? "text-fg" : "text-dim"
-                  )}
-                >
-                  {m.content}
-                </p>
+                {m.role === "user" ? (
+                  <p className="whitespace-pre-wrap text-small text-fg">
+                    {m.content}
+                  </p>
+                ) : (
+                  <div className="text-small text-dim">
+                    <ChatMarkdown text={m.content} />
+                  </div>
+                )}
               </div>
             ))}
 
