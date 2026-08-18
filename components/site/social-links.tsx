@@ -1,13 +1,16 @@
 
+const GITHUB = "https://github.com/nikhil-ghind";
+const LINKEDIN = "https://www.linkedin.com/in/nikhil-ghind";
+
 /**
- * GitHub / LinkedIn icon links. Used in the nav so they're reachable from the
- * top of the page, not only from the contact section at the bottom.
+ * Icon-only variant. Used in the nav, where space is tight and the icons sit
+ * beside the theme toggle.
  */
 export function SocialLinks({ className }: { className?: string }) {
   return (
     <div className={className}>
       <a
-        href="https://github.com/nikhil-ghind"
+        href={GITHUB}
         target="_blank"
         rel="noreferrer noopener"
         aria-label="GitHub profile"
@@ -16,7 +19,7 @@ export function SocialLinks({ className }: { className?: string }) {
         <GitHubIcon />
       </a>
       <a
-        href="https://www.linkedin.com/in/nikhil-ghind"
+        href={LINKEDIN}
         target="_blank"
         rel="noreferrer noopener"
         aria-label="LinkedIn profile"
@@ -24,6 +27,39 @@ export function SocialLinks({ className }: { className?: string }) {
       >
         <LinkedInIcon />
       </a>
+    </div>
+  );
+}
+
+/**
+ * Labelled variant for the hero, where the links need to read as links rather
+ * than decoration. Same destinations, with visible text.
+ */
+export function SocialLinksLabelled({ className }: { className?: string }) {
+  const items = [
+    { label: "GitHub", href: GITHUB, icon: <GitHubIcon /> },
+    { label: "LinkedIn", href: LINKEDIN, icon: <LinkedInIcon /> },
+  ];
+
+  return (
+    <div className={className}>
+      {items.map((s) => (
+        <a
+          key={s.label}
+          href={s.href}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="group inline-flex h-10 items-center gap-2.5 border border-line/15 px-5 font-mono text-nano uppercase tracking-code text-fg transition-colors duration-300 hover:border-line/35 hover:bg-line/[0.03]"
+        >
+          <span className="text-dim transition-colors duration-300 group-hover:text-fg">
+            {s.icon}
+          </span>
+          {s.label}
+          <span aria-hidden className="text-dim">
+            &#8599;
+          </span>
+        </a>
+      ))}
     </div>
   );
 }

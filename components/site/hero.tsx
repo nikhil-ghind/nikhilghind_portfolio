@@ -2,6 +2,7 @@ import Image from "next/image";
 import { profile } from "@/content/profile";
 import { ButtonLink, Container, Crosshairs, Rich } from "./primitives";
 import { HeroGlyph } from "./hero-glyph";
+import { SocialLinksLabelled } from "./social-links";
 
 export function Hero() {
   const { hero, name, role, photo } = profile;
@@ -36,6 +37,7 @@ export function Hero() {
                     {a.label}
                   </ButtonLink>
                 ))}
+                <SocialLinksLabelled className="flex flex-wrap items-center gap-3" />
               </div>
             </div>
 
