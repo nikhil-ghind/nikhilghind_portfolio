@@ -12,7 +12,6 @@
  */
 
 export type NavItem = { label: string; href: string };
-export type Metric = { value: string; label: string; note?: string };
 export type Note = { title: string; body: string };
 export type Credential = {
   title: string;
@@ -88,34 +87,6 @@ export const profile = {
       { label: "Debian · GSoC", href: "https://www.debian.org" },
       { label: "SJSU", href: "https://www.sjsu.edu" },
     ],
-  },
-
-  /* ------------------------------------------------------------ proof strip */
-  proof: {
-    eyebrow: "DAT // PROOF",
-    heading: "The numbers behind the work",
-    metrics: [
-      {
-        value: "$550M+",
-        label: "Processed daily",
-        note: "Event-driven Java/Spring deposit pipeline on Kafka, across 23 currencies.",
-      },
-      {
-        value: "10B+",
-        label: "Files indexed",
-        note: "Metadata scans cut from 8–10 hours to 45 minutes with a multithreaded C++ indexer.",
-      },
-      {
-        value: "$200M+",
-        label: "New business generated",
-        note: "Open Banking gateway integrating Plaid, serving 500k+ users.",
-      },
-      {
-        value: "99.9%",
-        label: "Bank-linking reliability",
-        note: "Idempotent retries, circuit breakers, and dead-letter replay on Kafka consumers.",
-      },
-    ] as Metric[],
   },
 
   /* -------------------------------------------------- philosophy / notes */

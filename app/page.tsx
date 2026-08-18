@@ -1,6 +1,6 @@
 import { Nav } from "@/components/site/nav";
 import { Hero } from "@/components/site/hero";
-import { Proof, TrustRow } from "@/components/site/proof";
+import { TrustRow } from "@/components/site/trust-row";
 import { Notes } from "@/components/site/notes";
 import { Experience } from "@/components/site/experience";
 import { Work } from "@/components/site/work";
@@ -12,7 +12,7 @@ import { Footer } from "@/components/site/footer";
 
 /**
  * Section order follows the argument:
- * claim → credibility → numbers → track record → flagship work → open source →
+ * claim → credibility → track record → flagship work → open source →
  * toolkit → judgment → who → how to reach.
  *
  * Notes ("How I approach systems work") sits late on purpose: it reads as
@@ -27,7 +27,6 @@ export default function Home() {
       <main id="main">
         <Hero />
         <TrustRow />
-        <Proof />
         <Experience />
         <Work />
         <Projects />
