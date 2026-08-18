@@ -50,9 +50,12 @@ export function Hero() {
               <Image
                 src={photo}
                 alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 border border-line/15 object-cover grayscale"
+                width={651}
+                height={791}
+                sizes="44px"
+                quality={90}
+                /* object-top keeps the face in frame when cropped square */
+                className="h-11 w-11 border border-line/15 object-cover object-top grayscale contrast-[1.08] transition-all duration-500 hover:grayscale-0"
                 priority
               />
             )}

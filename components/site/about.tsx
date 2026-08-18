@@ -1,6 +1,7 @@
 import { profile } from "@/content/profile";
 import { Container, Eyebrow, Heading, Lead, Section } from "./primitives";
 import { StackTrajectory } from "./stack-trajectory";
+import { Portrait } from "./portrait";
 import type { Credential } from "@/content/profile";
 
 export function About() {
@@ -30,6 +31,7 @@ export function About() {
           </div>
 
           <aside className="flex flex-col gap-10">
+            <Portrait />
             <CredentialList title="Achievements" items={about.achievements} />
           </aside>
         </div>
