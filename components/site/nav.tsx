@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 import { profile } from "@/content/profile";
 import { Container } from "./primitives";
 import { ThemeToggle } from "./theme-toggle";
+import { SocialLinks } from "./social-links";
 import { useActiveSection } from "@/hooks/use-active-section";
 
 export function Nav() {
@@ -68,6 +69,7 @@ export function Nav() {
               Résumé
             </a>
           </nav>
+          <SocialLinks className="flex items-center gap-2" />
           <ThemeToggle />
         </div>
       </Container>

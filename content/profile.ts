@@ -68,7 +68,7 @@ export const profile = {
     kicker: "SYS // BACKEND · DISTRIBUTED SYSTEMS · AI INFRASTRUCTURE",
     title:
       "I build high-throughput backend systems that <em>hold under real load</em>.",
-    sub: "Software engineer with five years shipping event-driven trading and payments infrastructure in Java and C++ — $550M+ in daily deposits, low-latency caching services, and distributed storage tooling across billion-file datasets. Currently completing an MS in Computer Science at San José State.",
+    sub: "I spend my time on the parts of a system that decide whether it holds up — storage engines, caching layers, and the messaging paths underneath trading and payments platforms. Five years of that at Interactive Brokers and NetApp, in Java and C++, and I am finishing an MS in Computer Science at San José State alongside it. I am looking for Software Engineer roles now.",
     availability: {
       show: true,
       label: "Open to SWE roles — backend, distributed systems, AI infra",

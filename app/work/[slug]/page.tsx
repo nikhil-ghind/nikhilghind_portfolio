@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { caseStudies, getCaseStudy } from "@/content/work";
+import { selectedWork, getWorkItem } from "@/content/work";
 import { Nav } from "@/components/site/nav";
 import { Footer } from "@/components/site/footer";
 import {
@@ -17,17 +17,17 @@ import {
 type Params = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return caseStudies.map((c) => ({ slug: c.slug }));
+  return selectedWork.map((c) => ({ slug: c.slug }));
 }
 
 export function generateMetadata({ params }: Params): Metadata {
-  const c = getCaseStudy(params.slug);
+  const c = getWorkItem(params.slug);
   if (!c) return {};
   return { title: c.title, description: c.hook };
 }
 
-export default function CaseStudyPage({ params }: Params) {
-  const c = getCaseStudy(params.slug);
+export default function WorkPage({ params }: Params) {
+  const c = getWorkItem(params.slug);
   if (!c) notFound();
 
   return (

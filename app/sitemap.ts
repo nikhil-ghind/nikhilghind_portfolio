@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { profile } from "@/content/profile";
-import { caseStudies } from "@/content/work";
+import { selectedWork } from "@/content/work";
 
 /** Generated from the content files, so it can't drift like a static XML file. */
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -8,7 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${base}/`, priority: 1 },
     { url: `${base}/resume`, priority: 0.8 },
-    ...caseStudies.map((c) => ({
+    ...selectedWork.map((c) => ({
       url: `${base}/work/${c.slug}`,
       priority: 0.7,
     })),

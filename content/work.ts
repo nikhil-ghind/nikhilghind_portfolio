@@ -1,6 +1,6 @@
 /**
  * ---------------------------------------------------------------------------
- * CASE STUDIES — the flagship projects, each with a full page at /work/<slug>.
+ * SELECTED WORK — projects with a longer write-up at /work/<slug>.
  *
  * Sourced from the résumé's Projects section plus the most substantial recent
  * repository. Broader repo catalogue lives in content/projects.ts.
@@ -9,7 +9,7 @@
 
 export type Beat = { term: string; detail: string };
 
-export type CaseStudy = {
+export type WorkItem = {
   slug: string;
   title: string;
   hook: string;
@@ -30,7 +30,7 @@ export type CaseStudy = {
   image?: string | null;
 };
 
-export const caseStudies: CaseStudy[] = [
+export const selectedWork: WorkItem[] = [
   {
     slug: "cloudplay",
     title: "CloudPlay — GPU game-streaming orchestration",
@@ -257,6 +257,6 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export function getCaseStudy(slug: string): CaseStudy | undefined {
-  return caseStudies.find((c) => c.slug === slug);
+export function getWorkItem(slug: string): WorkItem | undefined {
+  return selectedWork.find((c) => c.slug === slug);
 }

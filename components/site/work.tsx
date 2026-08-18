@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { caseStudies } from "@/content/work";
+import { selectedWork } from "@/content/work";
 import {
   Chip,
   Container,
@@ -11,7 +11,7 @@ import {
 } from "./primitives";
 
 export function Work() {
-  if (!caseStudies.length) return null;
+  if (!selectedWork.length) return null;
 
   return (
     <Section id="work">
@@ -22,7 +22,7 @@ export function Work() {
         </h2>
 
         <div className="flex flex-col">
-          {caseStudies.map((c) => (
+          {selectedWork.map((c) => (
             <article
               key={c.slug}
               className="grid gap-8 border-t border-line/10 py-14 first:border-t-0 first:pt-0 md:grid-cols-[minmax(0,180px)_minmax(0,1fr)] md:gap-14"
@@ -77,7 +77,7 @@ export function Work() {
                   href={`/work/${c.slug}`}
                   className="group inline-flex items-center gap-2 font-mono text-nano uppercase tracking-code text-fg transition-colors duration-300 hover:text-accent"
                 >
-                  <span className="status-hint">Read the case study</span>
+                  <span className="status-hint">Read more</span>
                   <span
                     aria-hidden
                     className="transition-transform duration-300 ease-standard group-hover:translate-x-0.5"
@@ -95,8 +95,8 @@ export function Work() {
 }
 
 /**
- * Stand-in for a case-study screenshot, styled as a framed technical panel.
- * Disappears as soon as a real image is set on the case study.
+ * Stand-in for a project screenshot, styled as a framed technical panel.
+ * Disappears as soon as a real image is set on the project.
  */
 function ArtifactFrame({ slug }: { slug: string }) {
   return (

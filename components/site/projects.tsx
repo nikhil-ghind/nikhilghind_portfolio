@@ -5,7 +5,7 @@ import { ButtonLink, Container, Eyebrow, Section } from "./primitives";
 
 /**
  * The full repo catalogue, grouped by domain. Every card links to its source;
- * flagship entries also link through to their case study.
+ * entries with a longer write-up also link through to it.
  */
 export function Projects() {
   if (!projectGroups.length) return null;
@@ -87,12 +87,12 @@ function ProjectCard({ project: p }: { project: Project }) {
         ))}
       </div>
 
-      {p.caseStudy && (
+      {p.writeup && (
         <Link
-          href={`/work/${p.caseStudy}`}
+          href={`/work/${p.writeup}`}
           className="mt-4 inline-flex items-center gap-1.5 font-mono text-nano uppercase tracking-code text-fg transition-colors duration-300 hover:text-accent"
         >
-          <span className="status-hint">Case study</span>
+          <span className="status-hint">Read more</span>
           <span aria-hidden>&#8594;</span>
         </Link>
       )}

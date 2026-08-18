@@ -244,7 +244,7 @@ export function Chip({
   );
 }
 
-/** Label above a value, in the case-study meta column. */
+/** Label above a value, in the project meta column. */
 export function MetaBlock({
   label,
   value,
