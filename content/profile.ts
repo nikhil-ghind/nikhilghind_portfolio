@@ -30,6 +30,8 @@ export type Role = {
     title: string;
     window: string;
     current?: boolean;
+    /** Role starts in the future — rendered as scope, not achievements. */
+    incoming?: boolean;
     bullets: string[];
   }[];
   location?: string;
@@ -115,6 +117,32 @@ export const profile = {
     heading: "Five years shipping to production",
     roles: [
       {
+        company: "NVIDIA",
+        href: "https://www.nvidia.com",
+        location: "Santa Clara, CA",
+        stack: [
+          "Python",
+          "Bash",
+          "Kubernetes",
+          "Slurm",
+          "HPC",
+          "Telemetry",
+          "GPU Compute",
+        ],
+        positions: [
+          {
+            title: "Software Engineer Intern · AI and Systems Software",
+            window: "Fall 2026 — Incoming",
+            incoming: true,
+            bullets: [
+              "Joining the AI and Systems Software team to work on **reliability of large-scale GPU datacenter infrastructure** — triaging failures across compute clusters and separating software faults from configuration and hardware ones.",
+              "Correlating **logs and telemetry** to trace job failures back to system-level causes, and reporting on **MTBF/MTBI** reliability metrics to drive infrastructure improvements.",
+              "Working across **OS, container, and GPU compute** layers on hardware validation and large-scale workload analysis.",
+            ],
+          },
+        ],
+      },
+      {
         company: "NetApp",
         href: "https://www.netapp.com",
         stack: ["C++", "PyTorch", "SQLite", "ONTAP", "Multithreading"],
@@ -127,21 +155,6 @@ export const profile = {
               "Cut metadata scans from **8–10 hours to 45 minutes** across **10B+ files** by rebuilding NetApp's metadata engine as GUFI, a multithreaded C++ indexer with a custom SQL query engine.",
               "Sustained near-linear **multi-core scaling** on billion-file traversals with a **lock-free work-stealing queue**, per-thread database connections, and careful cache-aware memory layout in modern C++.",
               "Accelerated model checkpointing on the **ONTAP** distributed storage platform via **delta checkpointing** in PyTorch, persisting only changed tensor state to cut write time and storage I/O.",
-            ],
-          },
-        ],
-      },
-      {
-        company: "NVIDIA",
-        href: "https://www.nvidia.com",
-        location: "Santa Clara, CA",
-        stack: ["AI Infrastructure", "Systems Software"],
-        positions: [
-          {
-            title: "Software Engineer Intern · AI and Systems Software",
-            window: "Fall 2026 — Incoming",
-            bullets: [
-              "Joining the AI and Systems Software organisation in Fall 2026.",
             ],
           },
         ],

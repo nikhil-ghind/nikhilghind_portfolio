@@ -76,9 +76,19 @@ function RoleBlock({ role }: { role: Role }) {
                     aria-hidden
                   />
                 )}
+                {pos.incoming && (
+                  <span
+                    className="h-1.5 w-1.5 rounded-pill border border-dashed border-dim"
+                    aria-hidden
+                  />
+                )}
                 {pos.window}
               </span>
             </div>
+
+            {/* An upcoming role has no results yet — label the bullets as the
+                scope of the work so they can't read as delivered outcomes. */}
+            {pos.incoming && <p className="eyebrow mb-3">Role scope</p>}
 
             <ul className="flex flex-col gap-3">
               {pos.bullets.map((b, i) => (
