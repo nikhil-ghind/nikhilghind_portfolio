@@ -40,6 +40,18 @@ export type Role = {
 
 export type SkillGroup = { label: string; items: string[] };
 
+export type EducationItem = {
+  org: string;
+  href?: string;
+  location?: string;
+  title: string;
+  window?: string;
+  /** Currently enrolled — renders the same live marker as a current role. */
+  current?: boolean;
+  gpa?: string;
+  coursework: string[];
+};
+
 export const profile = {
   /* ---------------------------------------------------------------- identity */
   name: "Nikhil Ghind",
@@ -56,6 +68,7 @@ export const profile = {
   /* -------------------------------------------------------------------- nav */
   nav: [
     { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#education" },
     { label: "Work", href: "#work" },
     { label: "Projects", href: "#projects" },
     { label: "Skills", href: "#skills" },
@@ -277,6 +290,39 @@ export const profile = {
     ] as SkillGroup[],
   },
 
+  /* -------------------------------------------------------------- education */
+  education: {
+    eyebrow: "DAT // EDUCATION",
+    heading: "Education",
+    items: [
+      {
+        org: "San José State University",
+        href: "https://www.sjsu.edu",
+        location: "San Jose, CA",
+        title: "Master of Science, Computer Science",
+        window: "August 2025 — Expected May 2027",
+        current: true,
+        gpa: "GPA 3.7 / 4.0",
+        coursework: [
+          "Distributed Systems",
+          "Software Design",
+          "Machine Learning",
+        ],
+      },
+      {
+        org: "University of Mumbai",
+        // mu.ac.in had no reachable host when links were verified
+        title: "Bachelor of Engineering, Computer Engineering",
+        gpa: "GPA 3.74 / 4.0",
+        coursework: [
+          "Data Structures & Algorithms",
+          "Operating Systems",
+          "Probability and Statistics",
+        ],
+      },
+    ] as EducationItem[],
+  },
+
   /* ------------------------------------------------------------------ about */
   about: {
     eyebrow: "DOC // ABOUT",
@@ -286,22 +332,6 @@ export const profile = {
       "More recently the work has moved closer to the metal and closer to ML. At NetApp I rebuilt a metadata engine as a multithreaded C++ indexer with a custom SQL query engine, taking billion-file scans from most of a day down to 45 minutes, and shipped delta checkpointing for PyTorch models on ONTAP. In Fall 2026 I join NVIDIA's AI and Systems Software organisation as an intern.",
       "Outside of work I build in the open — distributed storage engines, lock-free data structures, and agentic RAG systems. Most of what's below has a repository attached.",
     ],
-    education: [
-      {
-        title: "Master of Science, Computer Science",
-        org: "San José State University",
-        href: "https://www.sjsu.edu",
-        window: "August 2025 — Expected May 2027",
-        detail: "GPA 3.7 / 4.0 · Distributed Systems · Software Design · Machine Learning",
-      },
-      {
-        title: "Bachelor of Engineering, Computer Engineering",
-        org: "University of Mumbai",
-        // No href: mu.ac.in was unreachable when links were verified.
-        detail:
-          "GPA 3.74 / 4.0 · Data Structures & Algorithms · Operating Systems · Probability and Statistics",
-      },
-    ] as Credential[],
     achievements: [
       {
         title: "1st Place — Smart India Hackathon 2020",

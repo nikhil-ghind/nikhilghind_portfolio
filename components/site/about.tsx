@@ -24,7 +24,6 @@ export function About() {
           </div>
 
           <aside className="flex flex-col gap-10">
-            <CredentialList title="Education" items={about.education} />
             <CredentialList title="Achievements" items={about.achievements} />
           </aside>
         </div>
