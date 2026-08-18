@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { profile } from "@/content/profile";
 import type { TimelineEntry } from "@/content/profile";
 import { cn } from "@/lib/utils";
@@ -78,8 +79,9 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
       </span>
 
       {/* content */}
-      <div className="md:pl-8">
-        <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+      <div className="grid gap-x-10 gap-y-6 md:pl-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
+        <div>
+          <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           {entry.href ? (
             <a
               href={entry.href}
@@ -105,15 +107,81 @@ function TimelineRow({ entry }: { entry: TimelineEntry }) {
           )}
         </div>
 
-        <p className="mb-3 text-small text-fg/85">{entry.title}</p>
-        <p className="mb-4 max-w-[62ch] text-small text-dim">{entry.summary}</p>
+          <p className="mb-3 text-small text-fg/85">{entry.title}</p>
+          <p className="mb-4 max-w-[54ch] text-small text-dim">
+            {entry.summary}
+          </p>
 
-        <div className="flex flex-wrap gap-1.5">
-          {entry.stack.map((s) => (
-            <Chip key={s}>{s}</Chip>
-          ))}
+          <div className="flex flex-wrap gap-1.5">
+            {entry.stack.map((s) => (
+              <Chip key={s}>{s}</Chip>
+            ))}
+          </div>
         </div>
+
+        <ShippedColumn entry={entry} />
       </div>
     </li>
+  );
+}
+
+/**
+ * Right-hand column of a timeline row. For a finished role it lists what
+ * shipped, pulled from the professional projects that name it, so the arc and
+ * the output sit side by side. For a role that has not started it lists scope
+ * instead, which keeps the column from reading as an achievement.
+ */
+function ShippedColumn({ entry }: { entry: TimelineEntry }) {
+  const shipped = profile.professionalProjects.items.filter(
+    (p) => p.roleId === entry.id
+  );
+
+  if (entry.scope?.length) {
+    return (
+      <div className="lg:border-l lg:border-line/10 lg:pl-8">
+        <p className="eyebrow mb-3">Scope</p>
+        <ul className="flex flex-col gap-2">
+          {entry.scope.map((item) => (
+            <li key={item} className="flex gap-2.5 text-small text-dim">
+              <span
+                className="mt-[0.65em] h-px w-2.5 shrink-0 bg-dim/60"
+                aria-hidden
+              />
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
+  if (!shipped.length) return null;
+
+  return (
+    <div className="lg:border-l lg:border-line/10 lg:pl-8">
+      <p className="eyebrow mb-3">
+        Shipped · {String(shipped.length).padStart(2, "0")}
+      </p>
+      <ul className="flex flex-col gap-2.5">
+        {shipped.map((p) => (
+          <li key={p.title}>
+            <Link
+              href="#professional"
+              className="group/ship block transition-colors duration-300"
+            >
+              <span className="block text-small text-fg/85 transition-colors duration-300 group-hover/ship:text-fg">
+                {p.title}
+              </span>
+              <span
+                className="mt-0.5 block font-mono text-nano"
+                style={{ color: "var(--dg-commit)" }}
+              >
+                {p.outcome}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

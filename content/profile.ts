@@ -33,9 +33,13 @@ export type TimelineEntry = {
   state: "incoming" | "current" | "past";
   summary: string;
   stack: string[];
+  /** Only for a role that has not started — shown in place of shipped work. */
+  scope?: string[];
 };
 
 export type ProfessionalProject = {
+  /** Timeline entry id this shipped under. */
+  roleId: string;
   title: string;
   org: string;
   window: string;
@@ -164,13 +168,19 @@ export const profile = {
         summary:
           "Joining to work on the reliability of large-scale GPU datacenter infrastructure — failure triage, telemetry correlation, and MTBF/MTBI reporting across compute clusters.",
         stack: ["Python", "Bash", "Kubernetes", "Slurm", "HPC"],
+        /* Nothing shipped yet, so the column carries scope instead. */
+        scope: [
+          "Triage failures across large compute clusters",
+          "Correlate logs and telemetry to system-level causes",
+          "Report MTBF/MTBI to drive infrastructure work",
+        ],
       },
       {
         id: "netapp",
         org: "NetApp",
         href: "https://www.netapp.com",
         title: "Software Engineer Intern",
-        window: "June 2026 — Present",
+        window: "June 2026 — August 2026",
         state: "current",
         summary:
           "Rebuilding metadata tooling for billion-file storage estates in modern C++, and cutting checkpoint cost for PyTorch models on ONTAP.",
@@ -224,6 +234,7 @@ export const profile = {
     lead: "Systems shipped into production at NetApp, Interactive Brokers, and Debian.",
     items: [
       {
+        roleId: "netapp",
         title: "GUFI metadata indexer",
         org: "NetApp",
         window: "2026",
@@ -233,6 +244,7 @@ export const profile = {
         stack: ["C++", "SQLite", "Multithreading"],
       },
       {
+        roleId: "netapp",
         title: "Lock-free billion-file traversal",
         org: "NetApp",
         window: "2026",
@@ -242,6 +254,7 @@ export const profile = {
         stack: ["C++", "Lock-free", "Concurrency"],
       },
       {
+        roleId: "netapp",
         title: "Delta checkpointing on ONTAP",
         org: "NetApp",
         window: "2026",
@@ -251,6 +264,7 @@ export const profile = {
         stack: ["PyTorch", "ONTAP", "Distributed storage"],
       },
       {
+        roleId: "ibkr2",
         title: "Open Banking gateway",
         org: "Interactive Brokers",
         window: "2023 — 25",
@@ -260,6 +274,7 @@ export const profile = {
         stack: ["Java", "Spring Boot", "Plaid", "React"],
       },
       {
+        roleId: "ibkr2",
         title: "Low-latency caching microservice",
         org: "Interactive Brokers",
         window: "2023 — 25",
@@ -269,6 +284,7 @@ export const profile = {
         stack: ["Java", "Kubernetes", "Elasticsearch", "Cassandra"],
       },
       {
+        roleId: "ibkr2",
         title: "Bank-linking reliability",
         org: "Interactive Brokers",
         window: "2023 — 25",
@@ -278,6 +294,7 @@ export const profile = {
         stack: ["Kafka", "Java", "Fault tolerance"],
       },
       {
+        roleId: "ibkr2",
         title: "FHSA regulatory-compliance service",
         org: "Interactive Brokers",
         window: "2023 — 25",
@@ -287,6 +304,7 @@ export const profile = {
         stack: ["Spring Boot", "REST", "SQL"],
       },
       {
+        roleId: "ibkr2",
         title: "Observability for trading infrastructure",
         org: "Interactive Brokers",
         window: "2023 — 25",
@@ -296,6 +314,7 @@ export const profile = {
         stack: ["Java", "Cassandra", "Elasticsearch"],
       },
       {
+        roleId: "ibkr1",
         title: "Multi-currency deposit pipeline",
         org: "Interactive Brokers",
         window: "2020 — 22",
@@ -305,6 +324,7 @@ export const profile = {
         stack: ["Java", "Spring", "Kafka", "Distributed SQL"],
       },
       {
+        roleId: "ibkr1",
         title: "Automated reconciliation engine",
         org: "Interactive Brokers",
         window: "2020 — 22",
@@ -314,6 +334,7 @@ export const profile = {
         stack: ["PostgreSQL", "SQL", "Java"],
       },
       {
+        roleId: "debian",
         title: "Open-source security crawler",
         org: "Debian · GSoC",
         window: "2019",
