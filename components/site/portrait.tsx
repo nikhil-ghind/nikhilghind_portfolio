@@ -4,8 +4,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * Portrait, treated as a plate in a technical document rather than a social
- * avatar: hairline frame, corner marks, a pinned location label, and a spec
- * block underneath.
+ * avatar: hairline frame, corner marks, and a pinned location label.
+ *
+ * Carries no name or role caption — the hero states both in full directly
+ * beside it, and repeating them here was noise.
  *
  * Held in greyscale to sit inside the monochrome system, and restored to full
  * colour on hover — the one place on the page where colour is the reward.
@@ -46,20 +48,6 @@ export function Portrait({
         </div>
       </div>
 
-      <figcaption className="border-t border-line/10 p-4">
-        <dl className="flex flex-col gap-1.5">
-          {[
-            ["Name", name],
-            ["Role", role],
-            ["Based", location],
-          ].map(([k, v]) => (
-            <div key={k} className="flex items-baseline gap-3">
-              <dt className="eyebrow w-12 shrink-0">{k}</dt>
-              <dd className="font-mono text-nano text-fg">{v}</dd>
-            </div>
-          ))}
-        </dl>
-      </figcaption>
     </figure>
   );
 }

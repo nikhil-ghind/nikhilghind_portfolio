@@ -101,7 +101,7 @@ export const profile = {
 
   /* ------------------------------------------------------------------- hero */
   hero: {
-    kicker: "SYS // BACKEND · DISTRIBUTED SYSTEMS · AI INFRASTRUCTURE",
+    kicker: "Backend · Distributed systems · AI infrastructure",
     title:
       "I build high-throughput backend systems that <em>hold under real load</em>.",
     sub: "I spend my time on the parts of a system that decide whether it holds up — storage engines, caching layers, and the messaging paths underneath trading and payments platforms. Five years of that at Interactive Brokers and NetApp, in Java and C++, and I am finishing an MS in Computer Science at San José State alongside it. I am looking for Software Engineer roles now.",

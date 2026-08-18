@@ -21,12 +21,23 @@ export function Hero() {
               sits beside the text rather than behind it */}
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_340px]">
             <div>
-              <p className="eyebrow mb-8">{hero.kicker}</p>
+              {/* the name leads; the thesis follows as the subhead */}
+              <h1 className="mb-3 text-name font-medium leading-[0.95] tracking-tighter text-fg">
+                {name}
+              </h1>
+
+              <p className="eyebrow mb-8 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <span className="text-fg">{role}</span>
+                <span aria-hidden>·</span>
+                <span>{profile.location}</span>
+                <span aria-hidden>·</span>
+                <span>{hero.kicker}</span>
+              </p>
 
               <Rich
-                as="h1"
+                as="h2"
                 html={hero.title}
-                className="mb-8 max-w-[22ch] font-sans text-hero font-medium tracking-tight text-fg [&_em]:not-italic [&_em]:font-normal [&_em]:text-accent"
+                className="mb-8 max-w-[24ch] font-sans text-h1 font-normal tracking-snugger text-fg/90 [&_em]:not-italic [&_em]:font-normal [&_em]:text-accent"
               />
 
               {/* full thesis on a wide screen, condensed on a phone */}
@@ -61,9 +72,6 @@ export function Hero() {
 
           {/* byline spans the full width, below both columns */}
           <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line/10 pt-6">
-            <p className="eyebrow">
-              {name} · {role}
-            </p>
             {hero.availability.show && (
               <p className="ml-auto flex items-center gap-2 font-mono text-nano uppercase tracking-code text-dim">
                 <span

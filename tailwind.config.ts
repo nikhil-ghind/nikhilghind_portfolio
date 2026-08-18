@@ -41,6 +41,8 @@ const config: Config = {
       },
 
       fontSize: {
+        /* the name — the largest type on the site */
+        name: ["clamp(40px, 7vw, 88px)", { lineHeight: "0.95" }],
         hero: ["clamp(32px, 5vw, 64px)", { lineHeight: "1.05" }],
         h1: ["clamp(24px, 3vw, 36px)", { lineHeight: "1.15" }],
         h2: ["clamp(22px, 2.6vw, 30px)", { lineHeight: "1.2" }],
