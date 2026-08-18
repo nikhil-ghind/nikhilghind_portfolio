@@ -1,11 +1,11 @@
-import Image from "next/image";
 import { profile } from "@/content/profile";
 import { ButtonLink, Container, Crosshairs, Rich } from "./primitives";
 import { HeroGlyph } from "./hero-glyph";
+import { Portrait } from "./portrait";
 import { SocialLinksLabelled } from "./social-links";
 
 export function Hero() {
-  const { hero, name, role, photo } = profile;
+  const { hero, name, role } = profile;
 
   return (
     <section className="relative pb-section pt-20 md:pt-28">
@@ -41,24 +41,20 @@ export function Hero() {
               </div>
             </div>
 
-            <HeroGlyph />
+            {/* the portrait sits inside the rotating diagram — one composition */}
+            <div className="relative hidden items-center justify-center lg:flex">
+              <HeroGlyph />
+              <Portrait className="relative w-[280px]" sizes="280px" />
+            </div>
+          </div>
+
+          {/* below lg the portrait column is hidden, so show the plate here */}
+          <div className="mt-12 lg:hidden">
+            <Portrait className="max-w-[260px]" sizes="260px" />
           </div>
 
           {/* byline spans the full width, below both columns */}
           <div className="mt-12 flex flex-wrap items-center gap-4 border-t border-line/10 pt-6">
-            {photo && (
-              <Image
-                src={photo}
-                alt=""
-                width={651}
-                height={791}
-                sizes="44px"
-                quality={90}
-                /* object-top keeps the face in frame when cropped square */
-                className="h-11 w-11 border border-line/15 object-cover object-top grayscale contrast-[1.08] transition-all duration-500 hover:grayscale-0"
-                priority
-              />
-            )}
             <p className="eyebrow">
               {name} · {role}
             </p>

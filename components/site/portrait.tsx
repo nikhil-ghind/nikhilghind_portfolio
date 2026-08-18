@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { profile } from "@/content/profile";
+import { cn } from "@/lib/utils";
 
 /**
  * Portrait, treated as a plate in a technical document rather than a social
@@ -9,12 +10,18 @@ import { profile } from "@/content/profile";
  * Held in greyscale to sit inside the monochrome system, and restored to full
  * colour on hover — the one place on the page where colour is the reward.
  */
-export function Portrait() {
+export function Portrait({
+  className,
+  sizes = "(min-width: 768px) 300px, 100vw",
+}: {
+  className?: string;
+  sizes?: string;
+}) {
   const { photo, name, role, location } = profile;
   if (!photo) return null;
 
   return (
-    <figure className="structural-border group/portrait">
+    <figure className={cn("structural-border group/portrait bg-base", className)}>
       <span className="crosshair ch-tl" aria-hidden />
       <span className="crosshair ch-tr" aria-hidden />
       <span className="crosshair ch-bl" aria-hidden />
@@ -28,7 +35,7 @@ export function Portrait() {
             alt={`${name}, ${role}`}
             width={651}
             height={791}
-            sizes="(min-width: 768px) 300px, 100vw"
+            sizes={sizes}
             className="h-auto w-full grayscale contrast-[1.08] transition-all duration-700 ease-standard group-hover/portrait:grayscale-0 group-hover/portrait:contrast-100"
           />
           {/* keeps the plate seated in the page's near-black ground */}

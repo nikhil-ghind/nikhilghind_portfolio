@@ -2,21 +2,21 @@
  * The hero's technical diagram — concentric circles, a rotated square, and
  * axis ticks, rotating on a slow 24s loop.
  *
- * Geometry, opacity and timing are ported from the source site. Unlike the
- * source (which absolutely positions this against the viewport edge), it sits
- * in its own grid column beside the hero copy, so it never overlaps the text.
+ * Geometry and timing are ported from the source site. Here it acts as the
+ * instrument the portrait is mounted inside: absolutely centred behind the
+ * plate, so the two read as one composition.
  *
  * Non-interactive so it never intercepts clicks or text selection.
  */
 export function HeroGlyph() {
   return (
     <div
-      className="pointer-events-none hidden select-none justify-center opacity-[0.15] lg:flex"
+      className="pointer-events-none absolute inset-0 hidden select-none items-center justify-center opacity-[0.22] lg:flex"
       aria-hidden
     >
       <svg
-        width="340"
-        height="340"
+        width="400"
+        height="400"
         viewBox="0 0 100 100"
         fill="none"
         stroke="currentColor"
