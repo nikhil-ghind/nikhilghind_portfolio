@@ -4,7 +4,8 @@
  *
  * Geometry and timing are ported from the source site. Here it acts as the
  * instrument the portrait is mounted inside: absolutely centred behind the
- * plate, so the two read as one composition.
+ * plate and sized well past it, so a full ring reads around the portrait
+ * rather than two arcs clipped at its edges.
  *
  * Non-interactive so it never intercepts clicks or text selection.
  */
@@ -15,8 +16,8 @@ export function HeroGlyph() {
       aria-hidden
     >
       <svg
-        width="400"
-        height="400"
+        width="560"
+        height="560"
         viewBox="0 0 100 100"
         fill="none"
         stroke="currentColor"
