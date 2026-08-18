@@ -9,11 +9,11 @@ export function Hero() {
 
   return (
     <section className="relative pb-section pt-20 md:pt-28">
-      {/* framed panel with corner marks and a pinned label, as on the source */}
-      <div className="relative">
-        <Crosshairs />
+      <Container>
+        {/* the framed panel: hairline box, corner marks, faintly raised */}
+        <div className="structural-border relative bg-surface/30 p-8 backdrop-blur-sm sm:p-14 md:p-20">
+          <Crosshairs />
 
-        <Container className="relative py-14">
           {/* copy left, diagram right — the glyph gets its own column so it
               sits beside the text rather than behind it */}
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_420px]">
@@ -88,8 +88,8 @@ export function Hero() {
               </p>
             )}
           </div>
-        </Container>
-      </div>
+        </div>
+      </Container>
     </section>
   );
 }
