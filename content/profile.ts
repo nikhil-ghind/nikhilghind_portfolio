@@ -92,7 +92,7 @@ export const profile = {
   siteUrl: "https://nikhilghind-portfolio.vercel.app",
   photo: "/nghind_image.jpg",
   resumeHref: "/resume",
-  location: "San Jose, CA",
+  location: "Bay Area, CA",
 
   /* -------------------------------------------------------------------- nav */
   nav: [
@@ -463,7 +463,7 @@ export const profile = {
       {
         org: "San José State University",
         href: "https://www.sjsu.edu",
-        location: "San Jose, CA",
+        location: "Bay Area, CA",
         title: "Master of Science, Computer Science",
         window: "August 2025 — Expected May 2027",
         current: true,
@@ -567,7 +567,7 @@ export const profile = {
     eyebrow: "SYS // CONTACT",
     heading: "Open to Software Engineer roles",
     lead: "Looking for Software Engineer roles in backend, distributed systems, and AI infrastructure. Happy to talk about systems work, storage, or anything in the repositories above.",
-    email: "nikhilghind19@gmail.com",
+    email: "nikhilghind29@gmail.com",
     socials: [
       {
         label: "GitHub",

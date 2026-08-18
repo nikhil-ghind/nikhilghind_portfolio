@@ -29,6 +29,13 @@ export function Hero() {
                 <span className="text-fg">{role}</span>
                 <span aria-hidden>·</span>
                 <span>{profile.location}</span>
+                <span aria-hidden>·</span>
+                <a
+                  href={`mailto:${profile.contact.email}`}
+                  className="text-fg transition-colors duration-300 hover:text-accent"
+                >
+                  {profile.contact.email}
+                </a>
               </p>
 
               <Rich
