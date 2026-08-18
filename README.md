@@ -39,9 +39,10 @@ first paint so there's no flash.
 
 | File | Holds |
 | --- | --- |
-| `content/profile.ts` | Identity, hero, trust row, proof metrics, notes, experience, skills, about, contact, footer |
-| `content/work.ts` | Flagship case studies — each renders both the homepage row and `/work/<slug>` |
-| `content/projects.ts` | Curated GitHub catalogue, grouped by domain |
+| `content/profile.ts` | Identity, hero, trust row, experience timeline, professional projects, education, decisions, about, contact, footer |
+| `content/work.ts` | Selected work — each renders a homepage row and a page at `/work/<slug>` |
+| `content/projects.ts` | Curated GitHub catalogue, three per domain |
+| `content/knowledge.generated.ts` | Chat knowledge base — generated, not hand-edited |
 
 Populated from `Nikhil_Ghind_Resume.pdf` (served at `/resume`) and
 [github.com/nikhil-ghind](https://github.com/nikhil-ghind).
@@ -64,21 +65,29 @@ app/
   layout.tsx         three self-hosted font families, metadata from profile.ts
   page.tsx           section composition
   sitemap.ts         generated from content (replaces the old static XML)
-  work/[slug]/       case-study route, SSG via generateStaticParams
+  work/[slug]/       project page, SSG via generateStaticParams
+  api/chat/          chat endpoint (serverless)
 components/
   site/
-    primitives.tsx   Container, Section, Eyebrow, Heading, Lead, ButtonLink, Chip, MetaBlock
-    nav.tsx  hero.tsx  proof.tsx  notes.tsx  work.tsx
-    experience.tsx   role timeline, **bold** metrics from the resume
-    projects.tsx     grouped repo catalogue
-    skills.tsx       toolkit by category
-    about.tsx  contact.tsx  footer.tsx
-    backdrop.tsx     fixed grid + cursor-tracking glow layers
-    theme-toggle.tsx dark default, html.light opt-in
+    primitives.tsx        Container, Section, Eyebrow, Heading, Lead, ButtonLink, Chip
+    nav.tsx  hero.tsx  trust-row.tsx  footer.tsx  contact.tsx
+    experience.tsx        career timeline, cross-linked to what shipped
+    professional-projects.tsx   work shipped on the job
+    education.tsx  work.tsx  projects.tsx  decisions.tsx  about.tsx
+    stack-trajectory.tsx  Background's depth-over-time matrix
+    hero-glyph.tsx  portrait.tsx  backdrop.tsx  theme-toggle.tsx
+    social-links.tsx  show-more.tsx  back-to-top.tsx  chat.tsx
+  work/
+    diagram-frame.tsx     shared shell: transport, scrubber, legend
+    ring-buffer.tsx  lsm-tree.tsx  bin-packing.tsx  agent-graph.tsx
 content/
-  profile.ts  work.ts  projects.ts
+  profile.ts  work.ts  projects.ts  knowledge.generated.ts
 hooks/
   use-active-section.ts   IntersectionObserver for nav active state
+lib/
+  rate-limit.ts           all chat limits in one module
+scripts/
+  build-knowledge.mjs     regenerates the chat knowledge base
 ```
 
 Tailwind exposes the tokens as `rgb(var(--c-x) / <alpha-value>)` colours, so
@@ -144,12 +153,11 @@ change.
 
 ## Still to do
 
-- **Rewrite the two entries in `profile.notes`** — they're drafted from the
-  résumé's shape, not quoted from it, and should be in your own voice.
+- Add `GEMINI_API_KEY` in Vercel so the assistant works in production.
 - Set `profile.siteUrl` to a custom domain if you point one at the site
   (currently the live Vercel URL).
-- Drop case-study screenshots into `public/` and set `image:` on entries in
-  `content/work.ts` — they currently render a labelled placeholder frame.
 - Add an OG image (`app/opengraph-image.tsx` or a static file).
+- The résumé PDF still headlines the NVIDIA internship; the site now leads with
+  open-to-roles. Worth reconciling.
 - Optional: `mu.ac.in` had no reachable host when links were verified, so the
   Mumbai entry is unlinked. Add an `href` if it comes back.
