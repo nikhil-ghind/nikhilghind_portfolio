@@ -7,7 +7,6 @@ import { Education } from "@/components/site/education";
 import { ProfessionalProjects } from "@/components/site/professional-projects";
 import { Work } from "@/components/site/work";
 import { Projects } from "@/components/site/projects";
-import { Skills } from "@/components/site/skills";
 import { About } from "@/components/site/about";
 import { Contact } from "@/components/site/contact";
 import { Footer } from "@/components/site/footer";
@@ -15,7 +14,7 @@ import { Footer } from "@/components/site/footer";
 /**
  * Section order follows the argument:
  * claim → credibility → career arc → work shipped on the job → credentials →
- * flagship projects → open source → toolkit → trade-offs → who → how to reach.
+ * flagship projects → open source → trade-offs → who → how to reach.
  *
  * Trade-offs sits late on purpose: the decisions read as earned once the work
  * they came from is already on the page.
@@ -34,7 +33,6 @@ export default function Home() {
         <Education />
         <Work />
         <Projects />
-        <Skills />
         <Decisions />
         <About />
         <Contact />

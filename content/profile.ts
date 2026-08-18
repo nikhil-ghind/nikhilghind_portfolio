@@ -29,8 +29,6 @@ export type Credential = {
 };
 export type SocialLink = { label: string; href: string; handle?: string };
 
-export type SkillGroup = { label: string; items: string[] };
-
 export type TimelineEntry = {
   id: string;
   org: string;
@@ -391,70 +389,6 @@ export const profile = {
     ] as ProfessionalProject[],
   },
 
-  /* ----------------------------------------------------------------- skills */
-  skills: {
-    eyebrow: "SYS // SKILLS",
-    heading: "Toolkit",
-    lead: "Grouped by how I actually reach for them — language, then fundamentals, then the platform layer.",
-    groups: [
-      {
-        label: "Languages",
-        items: [
-          "Java",
-          "C++ (11/14/17/20)",
-          "Python",
-          "Go",
-          "C",
-          "SQL",
-          "JavaScript / TypeScript",
-        ],
-      },
-      {
-        label: "Fundamentals",
-        items: [
-          "Data Structures & Algorithms",
-          "Concurrency",
-          "Lock-Free Programming",
-          "Operating Systems",
-          "Distributed Systems",
-          "System Design",
-        ],
-      },
-      {
-        label: "Backend & Data",
-        items: [
-          "Spring Boot",
-          "REST",
-          "gRPC",
-          "Node.js",
-          "React",
-          "Kafka",
-          "Elasticsearch",
-          "Redis",
-          "Spark",
-          "PostgreSQL",
-          "Cassandra",
-          "MongoDB",
-          "PyTorch",
-        ],
-      },
-      {
-        label: "Cloud & Tools",
-        items: [
-          "Linux",
-          "Docker",
-          "Kubernetes",
-          "AWS",
-          "Terraform",
-          "Git",
-          "CMake",
-          "Google Test",
-          "CI/CD",
-        ],
-      },
-    ] as SkillGroup[],
-  },
-
   /* -------------------------------------------------------------- education */
   education: {
     eyebrow: "DAT // EDUCATION",
@@ -494,9 +428,8 @@ export const profile = {
     heading: "Background",
     lead: "Five years of the same instinct applied further and further down the stack.",
     body: [
-      "I started on money-moving systems at Interactive Brokers — the deposit pipeline, the Open Banking gateway, the caching and observability layers that kept them fast and debuggable. That work lives at the service tier: Java, Spring, Kafka, and a lot of thinking about what happens when a bank link drops mid-transaction.",
-      "Since then the work has moved closer to the metal. At NetApp I rebuilt a metadata engine as a multithreaded C++ indexer with its own query engine, and shipped delta checkpointing for PyTorch models on ONTAP. In Fall 2026 I join NVIDIA's AI and Systems Software organisation, working on the reliability of large-scale GPU infrastructure.",
-      "Outside of work I build in the open — storage engines, lock-free data structures, agentic RAG systems. Most of what is on this page has a repository attached.",
+      "I started on money-moving systems at Interactive Brokers — deposit pipelines, an Open Banking gateway, and the caching and observability layers that kept them fast. Since then the work has moved closer to the metal: a multithreaded C++ metadata engine at NetApp, and GPU datacenter reliability at NVIDIA from Fall 2026.",
+      "Outside of that I build in the open — storage engines, lock-free data structures, agentic RAG. Most of what is on this page has a repository attached.",
     ],
 
     /**

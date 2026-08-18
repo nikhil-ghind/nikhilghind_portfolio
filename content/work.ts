@@ -28,12 +28,16 @@ export type WorkItem = {
     contributions: string[];
     results: string[];
   };
+  /** Source repository. Rendered on the homepage row and the project page. */
+  repo: string;
+  /** Further links (related repos, live demos) shown on the project page. */
   links?: { label: string; href: string }[];
 };
 
 export const selectedWork: WorkItem[] = [
   {
     slug: "cloudplay",
+    repo: "https://github.com/nikhil-ghind/cloudplay",
     title: "CloudPlay — GPU game-streaming orchestration",
     domain: "Orchestration",
     hook: "Four Spring Boot microservices that place live game sessions onto a pool of GPU hosts, and reclaim them the moment a session dies.",
@@ -85,13 +89,11 @@ export const selectedWork: WorkItem[] = [
         "The control plane holds a correct view of GPU capacity under concurrent placement and abrupt client loss — the two failure modes that make naive schedulers leak capacity.",
       ],
     },
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/cloudplay" },
-    ],
   },
 
   {
     slug: "blitzqueue",
+    repo: "https://github.com/nikhil-ghind/BlitzQueue",
     title: "BlitzQueue — lock-free MPMC message queue",
     domain: "Concurrency",
     hook: "A bounded multi-producer/multi-consumer queue in C++17 that sustains 2M+ messages/sec, benchmarked against a mutex baseline.",
@@ -134,13 +136,11 @@ export const selectedWork: WorkItem[] = [
         "Sustained 2M+ messages/sec, with the mutex baseline measured in the same harness so the speedup is attributable to the queue design rather than the benchmark setup.",
       ],
     },
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/BlitzQueue" },
-    ],
   },
 
   {
     slug: "pythia",
+    repo: "https://github.com/nikhil-ghind/Pythia",
     title: "Pythia — agentic RAG over 10k+ documents",
     domain: "Retrieval",
     hook: "A stateful LangGraph agent that routes, retrieves, reflects, and re-queries when its own context looks weak — cutting response latency 40%.",
@@ -194,7 +194,6 @@ export const selectedWork: WorkItem[] = [
       ],
     },
     links: [
-      { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/Pythia" },
       { label: "Related — Sage (LangGraph + MCP)", href: "https://github.com/nikhil-ghind/sage" },
       { label: "Related — Babel (multilingual RAG)", href: "https://github.com/nikhil-ghind/babel" },
     ],
@@ -202,6 +201,7 @@ export const selectedWork: WorkItem[] = [
 
   {
     slug: "clatterdb",
+    repo: "https://github.com/nikhil-ghind/clatterdb",
     title: "ClatterDB — distributed time-series database engine",
     domain: "Storage engine",
     hook: "A storage engine written from the bottom up in Go: LSM-tree, write-ahead log, MVCC snapshot isolation, and a hand-rolled query engine.",
@@ -252,9 +252,6 @@ export const selectedWork: WorkItem[] = [
         "The engine covers the full path from parsed query to durable, isolated storage — the layers that usually get stubbed out in a from-scratch database project.",
       ],
     },
-    links: [
-      { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/clatterdb" },
-    ],
   },
 ];
 
