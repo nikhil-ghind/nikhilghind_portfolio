@@ -5,7 +5,7 @@ export function Footer() {
   const { footer, name } = profile;
 
   return (
-    <footer className="border-t border-line/10 py-16">
+    <footer className="border-t border-line/10 pb-32 pt-16 sm:pb-16">
       <Container>
         {footer.terminal.show && footer.terminal.lines.length > 0 && (
           <div className="structural-border group mb-12 p-5">

@@ -89,19 +89,28 @@ export function Chat() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls="chat-panel"
+        /* icon-only on a phone, where a labelled pill collides with content */
+        aria-label={open ? "Close assistant" : "Ask about Nikhil"}
         className={cn(
-          "fixed bottom-6 left-6 z-nav flex h-11 items-center gap-2.5 px-4",
+          "fixed bottom-6 left-6 z-nav flex h-11 items-center justify-center",
+          "w-11 sm:w-auto sm:gap-2.5 sm:px-4",
           "border border-line/20 bg-base/85 backdrop-blur-md",
           "font-mono text-nano uppercase tracking-code text-dim",
           "transition-colors duration-300 hover:border-line/40 hover:text-fg"
         )}
       >
+        <span className="sm:hidden" aria-hidden>
+          {open ? <CloseIcon /> : <ChatIcon />}
+        </span>
+
         <span
-          className="h-1.5 w-1.5 rounded-pill"
+          className="hidden h-1.5 w-1.5 rounded-pill sm:block"
           style={{ background: "var(--dg-commit)" }}
           aria-hidden
         />
-        {open ? "Close" : "Ask about Nikhil"}
+        <span className="hidden sm:inline">
+          {open ? "Close" : "Ask about Nikhil"}
+        </span>
       </button>
 
       <div
@@ -229,5 +238,32 @@ export function Chat() {
         </form>
       </div>
     </>
+  );
+}
+
+function ChatIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M6 6l12 12M18 6L6 18"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
   );
 }

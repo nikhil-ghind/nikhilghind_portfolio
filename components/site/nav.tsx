@@ -38,10 +38,10 @@ export function Nav() {
           className="font-mono text-micro uppercase tracking-code text-fg"
         >
           {profile.name}
-          <span className="mx-2 text-dim" aria-hidden>
+          <span className="mx-2 hidden text-dim sm:inline" aria-hidden>
             /
           </span>
-          <span className="text-dim">{profile.role}</span>
+          <span className="hidden text-dim sm:inline">{profile.role}</span>
         </Link>
 
         <div className="flex items-center gap-6">
