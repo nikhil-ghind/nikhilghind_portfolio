@@ -46,6 +46,15 @@
     --ui-scroll-track: #030303;
     --ui-scroll-thumb: #333333;
     --ui-scroll-thumb-hover: #555555;
+
+    /* Diagram state colours. The page is monochrome by design, so these are
+       the only hues in the system and they exist to make transient state
+       legible: what is moving, what committed, what was dropped. */
+    --dg-idle: rgba(255, 255, 255, 0.13);
+    --dg-active: #ffffff;
+    --dg-flight: #6ea8fe;
+    --dg-commit: #5fbf87;
+    --dg-drop: #d97070;
   }
 
   html.light {
@@ -70,6 +79,12 @@
     --ui-scroll-track: #f6f4ef;
     --ui-scroll-thumb: #cfcabf;
     --ui-scroll-thumb-hover: #b3ad9f;
+
+    --dg-idle: rgba(17, 19, 24, 0.14);
+    --dg-active: #111318;
+    --dg-flight: #2f5fc0;
+    --dg-commit: #237a4b;
+    --dg-drop: #b03d3d;
   }
 
   html {

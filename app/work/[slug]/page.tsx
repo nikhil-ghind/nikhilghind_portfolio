@@ -11,6 +11,7 @@ import {
   MetaBlock,
   Section,
 } from "@/components/site/primitives";
+import { WorkDiagram } from "@/components/work";
 
 type Params = { params: { slug: string } };
 
@@ -78,8 +79,15 @@ export default function WorkPage({ params }: Params) {
           </Container>
         </Section>
 
+        {/* interactive explainer */}
+        <Section divider={false} className="py-14">
+          <Container>
+            <WorkDiagram slug={c.slug} />
+          </Container>
+        </Section>
+
         {/* long form */}
-        <Section>
+        <Section divider={false}>
           <Container narrow>
             <Prose eyebrow="CONTEXT" paragraphs={c.detail.context} />
 

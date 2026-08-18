@@ -23,6 +23,14 @@ const config: Config = {
         fg: "rgb(var(--c-text) / <alpha-value>)",
         dim: "rgb(var(--c-dim) / <alpha-value>)",
         accent: "rgb(var(--c-accent) / <alpha-value>)",
+        // diagram state colours (see globals.css)
+        dg: {
+          idle: "var(--dg-idle)",
+          active: "var(--dg-active)",
+          flight: "var(--dg-flight)",
+          commit: "var(--dg-commit)",
+          drop: "var(--dg-drop)",
+        },
       },
 
       fontFamily: {
