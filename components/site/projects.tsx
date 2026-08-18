@@ -100,16 +100,28 @@ function ProjectCard({
   className?: string;
 }) {
   return (
-    <li className={cn("structural-border group flex flex-col p-5", className)}>
+    <li
+      className={cn(
+        "structural-border group flex cursor-pointer flex-col p-5",
+        "transition-colors duration-300 hover:bg-line/[0.025]",
+        className
+      )}
+    >
       <div className="mb-3 flex items-baseline justify-between gap-3">
+        {/* after: stretches this link across the card, so the whole box opens
+            the repository. There is only one destination here, so nothing has
+            to be raised above it. */}
         <a
           href={p.repo}
           target="_blank"
           rel="noreferrer noopener"
-          className="font-mono text-small text-fg transition-colors duration-300 hover:text-accent"
+          className="font-mono text-small text-fg transition-colors duration-300 after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
         >
           {p.name}
-          <span aria-hidden className="ml-1.5 text-nano text-dim">
+          <span
+            aria-hidden
+            className="ml-1.5 text-nano text-dim transition-colors duration-300 group-hover:text-accent"
+          >
             &#8599;
           </span>
         </a>
