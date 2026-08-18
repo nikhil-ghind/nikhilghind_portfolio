@@ -5,6 +5,7 @@ import "./globals.css";
 import { profile } from "@/content/profile";
 import { Backdrop } from "@/components/site/backdrop";
 import { BackToTop } from "@/components/site/back-to-top";
+import { Chat } from "@/components/site/chat";
 
 /**
  * The three families the source site self-hosts:
@@ -92,6 +93,7 @@ export default function RootLayout({
         </a>
         <Backdrop />
         {children}
+        <Chat />
         <BackToTop />
         <Analytics />
       </body>

@@ -101,6 +101,47 @@ npm run build    # typechecks + prerenders every route
 
 `/resume` rewrites to `public/nikhil-ghind-resume.pdf` (see `next.config.js`).
 
+## Chat assistant
+
+A small assistant answers questions about the work, running as a Next.js route
+handler on the same Vercel deployment — there is no separate service.
+
+```bash
+cp .env.example .env.local     # add a key from https://aistudio.google.com/apikey
+npm run build:knowledge        # refresh the knowledge base from GitHub
+npm run dev
+```
+
+On Vercel, set `GEMINI_API_KEY` in the project's environment variables. Without
+a key the endpoint returns 503 and the widget reports that chat is not
+configured — the rest of the site is unaffected.
+
+| Piece | Where |
+| --- | --- |
+| Knowledge base | `content/knowledge.generated.ts` — generated, do not edit |
+| Generator | `scripts/build-knowledge.mjs` (`npm run build:knowledge`) |
+| Rate limiting | `lib/rate-limit.ts` — all limits in one place |
+| Endpoint | `app/api/chat/route.ts` |
+| Widget | `components/site/chat.tsx` |
+
+The knowledge base is built from every non-fork GitHub repository plus the
+site's own content files, so the assistant knows about all the repos, not just
+the curated subset on the page. **Re-run `npm run build:knowledge` after
+pushing new repos**, otherwise the assistant will not know about them.
+
+### Limits
+
+`lib/rate-limit.ts` holds three numbers: 8 requests per IP per minute, a
+300-request daily ceiling across all callers, and a 12-message / 800-character
+cap per request to bound prompt size.
+
+The per-IP counter is in-memory, so it is best-effort — Vercel may run several
+instances, and a determined caller can exceed it. It stops casual hammering and
+runaway loops, which is what a portfolio actually faces. The daily ceiling is
+the real protection for the free tier. If exactness ever matters, swap the two
+Maps for Vercel KV or Upstash Redis; the module's exported surface would not
+change.
+
 ## Still to do
 
 - **Rewrite the two entries in `profile.notes`** — they're drafted from the
