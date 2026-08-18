@@ -29,6 +29,7 @@ export function Chat() {
 
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
@@ -40,7 +41,11 @@ export function Chat() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Escape") return;
+      setOpen((wasOpen) => {
+        if (wasOpen) triggerRef.current?.focus();
+        return false;
+      });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -79,6 +84,7 @@ export function Chat() {
   return (
     <>
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
@@ -100,14 +106,36 @@ export function Chat() {
 
       <div
         id="chat-panel"
-        hidden={!open}
+        role="dialog"
+        aria-label="Portfolio assistant"
+        aria-modal="false"
         className={cn(
           "structural-border fixed bottom-20 left-6 z-nav flex w-[min(380px,calc(100vw-3rem))] flex-col",
-          "bg-base/95 backdrop-blur-md"
+          "bg-base/95 backdrop-blur-md",
+          "origin-bottom-left transition-all duration-300 ease-standard",
+          open
+            ? "visible translate-y-0 opacity-100"
+            : "invisible translate-y-2 opacity-0"
         )}
       >
         <Crosshairs />
         <span className="tech-label -top-2 left-4">assistant</span>
+
+        <button
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Collapse assistant"
+          className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center text-dim transition-colors duration-200 hover:text-fg"
+        >
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden>
+            <path
+              d="M6 6l12 12M18 6L6 18"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
 
         <div
           ref={logRef}
