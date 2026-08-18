@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { selectedWork, getWorkItem } from "@/content/work";
@@ -8,7 +7,6 @@ import { Footer } from "@/components/site/footer";
 import {
   Chip,
   Container,
-  Crosshairs,
   Eyebrow,
   MetaBlock,
   Section,
@@ -44,7 +42,7 @@ export default function WorkPage({ params }: Params) {
               <span aria-hidden>&#8592;</span> All work
             </Link>
 
-            <Eyebrow>{c.meta.org}</Eyebrow>
+            <Eyebrow>{c.domain}</Eyebrow>
             <h1 className="mb-5 max-w-[22ch] text-hero font-medium tracking-tight text-fg">
               {c.title}
             </h1>
@@ -65,24 +63,6 @@ export default function WorkPage({ params }: Params) {
             </dl>
           </Container>
         </Section>
-
-        {c.image && (
-          <Section divider={false} className="py-14">
-            <Container>
-              <div className="structural-border group overflow-hidden">
-                <Crosshairs />
-                <Image
-                  src={c.image}
-                  alt={`${c.title} interface`}
-                  width={1600}
-                  height={900}
-                  className="h-auto w-full"
-                  priority
-                />
-              </div>
-            </Container>
-          </Section>
-        )}
 
         {/* beats */}
         <Section surface="panel" className="py-16">

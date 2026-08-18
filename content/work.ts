@@ -12,6 +12,8 @@ export type Beat = { term: string; detail: string };
 export type WorkItem = {
   slug: string;
   title: string;
+  /** Problem class. Says what kind of engineering this is at a glance. */
+  domain: string;
   hook: string;
   meta: {
     org: string;
@@ -27,13 +29,13 @@ export type WorkItem = {
     results: string[];
   };
   links?: { label: string; href: string }[];
-  image?: string | null;
 };
 
 export const selectedWork: WorkItem[] = [
   {
     slug: "cloudplay",
     title: "CloudPlay — GPU game-streaming orchestration",
+    domain: "Orchestration",
     hook: "Four Spring Boot microservices that place live game sessions onto a pool of GPU hosts, and reclaim them the moment a session dies.",
     meta: {
       org: "Personal project",
@@ -86,12 +88,12 @@ export const selectedWork: WorkItem[] = [
     links: [
       { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/cloudplay" },
     ],
-    image: null,
   },
 
   {
     slug: "blitzqueue",
     title: "BlitzQueue — lock-free MPMC message queue",
+    domain: "Concurrency",
     hook: "A bounded multi-producer/multi-consumer queue in C++17 that sustains 2M+ messages/sec, benchmarked against a mutex baseline.",
     meta: {
       org: "Personal project",
@@ -135,12 +137,12 @@ export const selectedWork: WorkItem[] = [
     links: [
       { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/BlitzQueue" },
     ],
-    image: null,
   },
 
   {
     slug: "pythia",
     title: "Pythia — agentic RAG over 10k+ documents",
+    domain: "Retrieval",
     hook: "A stateful LangGraph agent that routes, retrieves, reflects, and re-queries when its own context looks weak — cutting response latency 40%.",
     meta: {
       org: "Personal project",
@@ -196,12 +198,12 @@ export const selectedWork: WorkItem[] = [
       { label: "Related — Sage (LangGraph + MCP)", href: "https://github.com/nikhil-ghind/sage" },
       { label: "Related — Babel (multilingual RAG)", href: "https://github.com/nikhil-ghind/babel" },
     ],
-    image: null,
   },
 
   {
     slug: "clatterdb",
     title: "ClatterDB — distributed time-series database engine",
+    domain: "Storage engine",
     hook: "A storage engine written from the bottom up in Go: LSM-tree, write-ahead log, MVCC snapshot isolation, and a hand-rolled query engine.",
     meta: {
       org: "Personal project",
@@ -253,7 +255,6 @@ export const selectedWork: WorkItem[] = [
     links: [
       { label: "Source on GitHub", href: "https://github.com/nikhil-ghind/clatterdb" },
     ],
-    image: null,
   },
 ];
 

@@ -6,8 +6,9 @@
  * description; every entry links to its source. Coursework, forks, and empty
  * repos are deliberately excluded.
  *
- * Four of these have longer write-ups in content/work.ts and are cross-linked
- * from here.
+ * The four projects with full write-ups live in content/work.ts and render in
+ * the Selected work section, so they are deliberately absent here — no card
+ * should appear twice on the same page.
  * ---------------------------------------------------------------------------
  */
 
@@ -17,8 +18,6 @@ export type Project = {
   language: string;
   blurb: string;
   tags: string[];
-  /** Slug of the matching write-up in content/work.ts, if any. */
-  writeup?: string;
   /** Live demo or write-up, when one exists. */
   demo?: string;
 };
@@ -36,15 +35,6 @@ export const projectGroups: ProjectGroup[] = [
     label: "Distributed systems & storage",
     note: "Consensus, storage engines, and coordination — mostly Go and C++.",
     items: [
-      {
-        name: "clatterdb",
-        repo: "https://github.com/nikhil-ghind/clatterdb",
-        language: "Go",
-        blurb:
-          "Distributed time-series database engine — LSM-tree, WAL, MVCC snapshot isolation, custom query engine, time-based sharding.",
-        tags: ["LSM-tree", "MVCC", "Query engine", "Sharding"],
-        writeup: "clatterdb",
-      },
       {
         name: "raft-kv",
         repo: "https://github.com/nikhil-ghind/raft-kv",
@@ -85,15 +75,6 @@ export const projectGroups: ProjectGroup[] = [
     note: "Lock-free data structures, kernel-adjacent code, and the hot path.",
     items: [
       {
-        name: "BlitzQueue",
-        repo: "https://github.com/nikhil-ghind/BlitzQueue",
-        language: "C++17",
-        blurb:
-          "Lock-free MPMC message queue over a bounded ring buffer — atomics, per-slot sequence counters, cache-line padding. 2M+ msg/sec.",
-        tags: ["Lock-free", "MPMC", "gRPC", "Boost.Asio"],
-        writeup: "blitzqueue",
-      },
-      {
         name: "kernel-bench",
         repo: "https://github.com/nikhil-ghind/kernel-bench",
         language: "C++ / CUDA",
@@ -124,15 +105,6 @@ export const projectGroups: ProjectGroup[] = [
     label: "AI infrastructure & agents",
     note: "RAG systems, LLM serving, observability, and ML platform plumbing.",
     items: [
-      {
-        name: "Pythia",
-        repo: "https://github.com/nikhil-ghind/Pythia",
-        language: "Python",
-        blurb:
-          "Agentic RAG over 10k+ documents — stateful LangGraph agent with MCP tool-calling, self-reflection re-query, and inline citations.",
-        tags: ["LangGraph", "MCP", "Pinecone", "RAG"],
-        writeup: "pythia",
-      },
       {
         name: "babel",
         repo: "https://github.com/nikhil-ghind/babel",
@@ -203,15 +175,6 @@ export const projectGroups: ProjectGroup[] = [
     label: "Platform & applications",
     note: "Services and products, including the flagship orchestration project.",
     items: [
-      {
-        name: "cloudplay",
-        repo: "https://github.com/nikhil-ghind/cloudplay",
-        language: "Java",
-        blurb:
-          "GPU game-streaming orchestration — Spring Boot microservices allocating GPU-backed sessions over WebRTC, with autoscaling and Terraform IaC.",
-        tags: ["Spring Boot", "WebRTC", "Kubernetes", "Terraform"],
-        writeup: "cloudplay",
-      },
       {
         name: "cf_ai_flashtutor",
         repo: "https://github.com/nikhil-ghind/cf_ai_flashtutor",
