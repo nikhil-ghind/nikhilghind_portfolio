@@ -7,10 +7,13 @@ import { SCHEMATICS } from "./work-schematic";
 /**
  * Selected work.
  *
- * A single framed band divided into cells, one per project — the treatment the
- * reference site uses. Each cell carries a line schematic rather than a
- * screenshot, which is the honest choice for systems projects: a storage
- * engine has no interface to photograph, but it does have a shape.
+ * Each project is its own framed box with its own corner marks, separated by a
+ * gap — measured off the reference, where the cards sit 367px wide with 25px
+ * between them rather than sharing one continuous band.
+ *
+ * Each carries a line schematic rather than a screenshot, which is the honest
+ * choice for systems projects: a storage engine has no interface to
+ * photograph, but it does have a shape.
  *
  * The detail — the constraint, the move, the result — lives on the project
  * page. The card's job is only to make you want to open it.
@@ -37,10 +40,9 @@ export function Work() {
           how it actually works.
         </p>
 
-        <div className="structural-border relative grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
-          <Crosshairs />
-          {selectedWork.map((item, i) => (
-            <WorkCard key={item.slug} item={item} index={i} />
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {selectedWork.map((item) => (
+            <WorkCard key={item.slug} item={item} />
           ))}
         </div>
       </Container>
@@ -48,20 +50,12 @@ export function Work() {
   );
 }
 
-function WorkCard({ item, index }: { item: WorkItem; index: number }) {
+function WorkCard({ item }: { item: WorkItem }) {
   const Schematic = SCHEMATICS[item.slug];
 
   return (
-    <article
-      className={[
-        "group/card flex flex-col p-6",
-        // hairlines between cells, never on the band's outer edge
-        "border-line/12",
-        index % 2 === 1 ? "sm:border-l" : "",
-        "xl:border-l xl:first:border-l-0",
-        index >= 2 ? "sm:border-t xl:border-t-0" : "",
-      ].join(" ")}
-    >
+    <article className="structural-border group/card relative flex flex-col p-6">
+      <Crosshairs />
       {Schematic && (
         <div className="mb-5 transition-opacity duration-500 group-hover/card:opacity-80">
           <Schematic />
