@@ -40,6 +40,20 @@ export type Role = {
 
 export type SkillGroup = { label: string; items: string[] };
 
+/** One era of work, and how deep in the stack it sat. */
+export type StackEra = {
+  id: string;
+  org: string;
+  /** Column header. Kept short so four columns fit without truncation. */
+  short: string;
+  window: string;
+  /** Layer ids this era actually worked at. */
+  layers: string[];
+  detail: string;
+};
+
+export type StackLayer = { id: string; label: string; hint: string };
+
 export type EducationItem = {
   org: string;
   href?: string;
@@ -327,11 +341,63 @@ export const profile = {
   about: {
     eyebrow: "DOC // ABOUT",
     heading: "Background",
+    lead: "Five years of the same instinct applied further and further down the stack.",
     body: [
-      "I'm a Master's student in Computer Science at San José State University and a software engineer with five years of production experience, most of it spent on systems that move money. At Interactive Brokers I worked across the deposit and funding stack — an event-driven Java pipeline clearing $550M+ a day in 23 currencies, an Open Banking gateway that generated $200M+ in new business, and the caching and observability layers that kept them fast and debuggable.",
-      "More recently the work has moved closer to the metal and closer to ML. At NetApp I rebuilt a metadata engine as a multithreaded C++ indexer with a custom SQL query engine, taking billion-file scans from most of a day down to 45 minutes, and shipped delta checkpointing for PyTorch models on ONTAP. In Fall 2026 I join NVIDIA's AI and Systems Software organisation as an intern.",
-      "Outside of work I build in the open — distributed storage engines, lock-free data structures, and agentic RAG systems. Most of what's below has a repository attached.",
+      "I started on money-moving systems at Interactive Brokers — the deposit pipeline, the Open Banking gateway, the caching and observability layers that kept them fast and debuggable. That work lives at the service tier: Java, Spring, Kafka, and a lot of thinking about what happens when a bank link drops mid-transaction.",
+      "Since then the work has moved closer to the metal. At NetApp I rebuilt a metadata engine as a multithreaded C++ indexer with its own query engine, and shipped delta checkpointing for PyTorch models on ONTAP. In Fall 2026 I join NVIDIA's AI and Systems Software organisation, working on the reliability of large-scale GPU infrastructure.",
+      "Outside of work I build in the open — storage engines, lock-free data structures, agentic RAG systems. Most of what is on this page has a repository attached.",
     ],
+
+    /**
+     * The career as a descent through the stack. Layers run from the product
+     * surface down to the hardware; each era marks the layers it actually
+     * touched, so the trajectory is visible rather than asserted.
+     */
+    stack: {
+      layers: [
+        { id: "product", label: "Product & APIs", hint: "what a user touches" },
+        { id: "services", label: "Services & messaging", hint: "Java · Spring · Kafka" },
+        { id: "data", label: "Data & caching", hint: "Redis · Cassandra · Elasticsearch" },
+        { id: "storage", label: "Storage engines", hint: "indexes · LSM · B-trees" },
+        { id: "kernel", label: "OS & kernel", hint: "threads · syscalls · memory" },
+        { id: "hardware", label: "Hardware & GPU", hint: "PCIe · NVLink · datacenter" },
+      ] as StackLayer[],
+      eras: [
+        {
+          id: "ibkr1",
+          short: "IBKR",
+          org: "Interactive Brokers",
+          window: "2020 — 22",
+          layers: ["product", "services", "data"],
+          detail: "Event-driven deposit pipeline clearing $550M+ daily across 23 currencies, over a distributed SQL ledger.",
+        },
+        {
+          id: "ibkr2",
+          short: "IBKR",
+          org: "Interactive Brokers",
+          window: "2023 — 25",
+          layers: ["product", "services", "data"],
+          detail: "Open Banking gateway serving 500k+ users, plus the caching tier that halved read latency from 2.8s to 1.4s.",
+        },
+        {
+          id: "netapp",
+          short: "NetApp",
+          org: "NetApp",
+          window: "2026",
+          layers: ["data", "storage", "kernel"],
+          detail: "Multithreaded C++ metadata indexer over 10B+ files, with a lock-free work-stealing queue and cache-aware layout.",
+        },
+        {
+          id: "nvidia",
+          short: "NVIDIA",
+          org: "NVIDIA",
+          window: "2026 →",
+          layers: ["kernel", "hardware"],
+          detail: "Reliability of large-scale GPU datacenter infrastructure — failure triage across compute clusters.",
+        },
+      ] as StackEra[],
+    },
+
     achievements: [
       {
         title: "1st Place — Smart India Hackathon 2020",

@@ -1,5 +1,6 @@
 import { profile } from "@/content/profile";
-import { Container, Eyebrow, Heading, Section } from "./primitives";
+import { Container, Eyebrow, Heading, Lead, Section } from "./primitives";
+import { StackTrajectory } from "./stack-trajectory";
 import type { Credential } from "@/content/profile";
 
 export function About() {
@@ -9,7 +10,12 @@ export function About() {
     <Section id="about" surface="panel">
       <Container>
         <Eyebrow>{about.eyebrow}</Eyebrow>
-        <Heading html={about.heading} className="mb-14" />
+        <Heading html={about.heading} className="mb-5" />
+        <Lead className="mb-12">{about.lead}</Lead>
+
+        <div className="mb-16">
+          <StackTrajectory />
+        </div>
 
         <div className="grid gap-14 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] md:gap-20">
           <div className="flex flex-col gap-6">
