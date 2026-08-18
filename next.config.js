@@ -2,9 +2,10 @@
 const nextConfig = {
   async rewrites() {
     return [
+      // Short, shareable URL that serves the PDF with a sensible filename.
       {
         source: '/resume',
-        destination: '/resume.pdf',
+        destination: '/nikhil-ghind-resume.pdf',
       },
     ]
   },
